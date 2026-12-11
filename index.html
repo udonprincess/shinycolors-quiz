@@ -1892,7 +1892,7 @@
   </main>
 
   <footer>
-    ※『アイドルマスター シャイニーカラーズ』非公式ファンメイドクイズ｜283プロダクション全28名収録
+    ※『アイドルマスター シャイニーカラーズ』非公式ファンメイドクイズ｜283プロダクション全28名収録（v9）
   </footer>
 </div>
 
@@ -2836,32 +2836,47 @@ const SITE_URL = ""; // 空欄のままなら公開中のURL（GitHub Pages等�
 
 function getShareUrl() {
   if (SITE_URL) return SITE_URL;
-  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-    return window.location.origin + window.location.pathname.replace(/index\.html$/, "");
+  const href = (window.location && window.location.href) ? window.location.href : "";
+  if (/^https?:\/\//i.test(href)) {
+    return href.split(/[?#]/)[0].replace(/index\.html$/i, "");
   }
   return "";
 }
 
-function buildSingleShareText() {
+function buildSingleShareBody() {
   const rank = $("resultRankPill").textContent;
   const activeLabels = getActiveRuleLabels(rules);
   const ruleLine = activeLabels.length ? `\n縛り：${activeLabels.join(" / ")}` : "";
   const zukanCount = Object.keys(stats.zukan || {}).length;
-  const shareUrl = getShareUrl();
-  const urlLine = shareUrl ? `\n${shareUrl}` : "";
-  return `シャニマス アイドルあてゲーム\n${roundWon ? "正解！" : "惜しくも不正解…"}【${rank}】${ruleLine}\n図鑑登録：${zukanCount}/${IDOLS.length}名｜連勝：${stats.streak}\n#シャニマス #シャイニーカラーズ${urlLine}`;
+  return `シャニマス アイドルあてゲーム\n${roundWon ? "正解！" : "惜しくも不正解…"}【${rank}】${ruleLine}\n図鑑登録：${zukanCount}/${IDOLS.length}名｜連勝：${stats.streak}\n#シャニマス #シャイニーカラーズ`;
 }
 
-function buildChallengeShareText() {
+function buildChallengeShareBody() {
   const total = challengeResults.reduce((sum, r) => sum + r.score, 0);
   const wins = challengeResults.filter(r => r.won).length;
   const ranks = challengeResults.map(r => r.won ? r.rank : "×").join(" / ");
   const activeLabels = getActiveRuleLabels(rules);
   const ruleLine = activeLabels.length ? `\n縛り：${activeLabels.join(" / ")}` : "";
   const zukanCount = Object.keys(stats.zukan || {}).length;
-  const shareUrl = getShareUrl();
-  const urlLine = shareUrl ? `\n${shareUrl}` : "";
-  return `シャニマス アイドルあてゲーム ${challengeTotal}問チャレンジ\nスコア：${total} / ${challengeTotal * 100} pt（${wins}/${challengeTotal}問正解）\n結果：[ ${ranks} ]${ruleLine}\n図鑑登録：${zukanCount}/${IDOLS.length}名\n#シャニマス #シャイニーカラーズ${urlLine}`;
+  return `シャニマス アイドルあてゲーム ${challengeTotal}問チャレンジ\nスコア：${total} / ${challengeTotal * 100} pt（${wins}/${challengeTotal}問正解）\n結果：[ ${ranks} ]${ruleLine}\n図鑑登録：${zukanCount}/${IDOLS.length}名\n#シャニマス #シャイニーカラーズ`;
+}
+
+function buildSingleShareText() {
+  const url = getShareUrl();
+  return buildSingleShareBody() + (url ? `\n${url}` : "");
+}
+
+function buildChallengeShareText() {
+  const url = getShareUrl();
+  return buildChallengeShareBody() + (url ? `\n${url}` : "");
+}
+
+function openXShare(bodyText) {
+  const url = getShareUrl();
+  const params = new URLSearchParams();
+  params.set("text", bodyText);
+  if (url) params.set("url", url);
+  window.open(`https://x.com/intent/tweet?${params.toString()}`, "_blank", "noopener");
 }
 
 async function copyText(text, btn) {
@@ -3067,14 +3082,10 @@ mobileGiveUpBtn.addEventListener("click", () => { if (!roundEnded) endRound(fals
 $("nextRoundBtn").addEventListener("click", goNext);
 
 $("shareBtn").addEventListener("click", (e) => copyText(buildSingleShareText(), e.currentTarget));
-$("tweetBtn").addEventListener("click", () => {
-  window.open(`https://x.com/intent/tweet?text=${encodeURIComponent(buildSingleShareText())}`, "_blank", "noopener");
-});
+$("tweetBtn").addEventListener("click", () => openXShare(buildSingleShareBody()));
 
 $("shareChallengeBtn").addEventListener("click", (e) => copyText(buildChallengeShareText(), e.currentTarget));
-$("tweetChallengeBtn").addEventListener("click", () => {
-  window.open(`https://x.com/intent/tweet?text=${encodeURIComponent(buildChallengeShareText())}`, "_blank", "noopener");
-});
+$("tweetChallengeBtn").addEventListener("click", () => openXShare(buildChallengeShareBody()));
 $("retryChallengeBtn").addEventListener("click", () => {
   summaryModal.classList.remove("show");
   startChallenge();
