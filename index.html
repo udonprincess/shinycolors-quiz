@@ -1281,6 +1281,321 @@
     font-size: 13px;
   }
 
+
+  /* Zukan (Encyclopedia) Button & Modal */
+  .zukan-trigger-btn {
+    border-color: #c7d2fe;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+
+  .zukan-trigger-btn:hover {
+    border-color: #a5b4fc;
+    background: #e0e7ff;
+  }
+
+  .zukan-trigger-btn.complete {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #b45309;
+  }
+
+  .zukan-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zukan-trigger-btn.complete .zukan-count-badge {
+    background: #d97706;
+  }
+
+  .modal.zukan-modal {
+    max-width: 760px;
+  }
+
+  .zukan-progress-card {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .zukan-progress-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    flex-wrap: wrap;
+  }
+
+  .zukan-progress-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .zukan-progress-num {
+    font-size: 15px;
+    font-weight: 900;
+    color: #4f46e5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zukan-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .zukan-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0ea5e9 0%, #6366f1 55%, #ec4899 100%);
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  .zukan-rank-summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+
+  .zukan-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .zukan-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .zukan-status-tabs {
+    display: inline-flex;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .zukan-status-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .zukan-status-btn.active {
+    background: var(--text);
+    color: #fff;
+  }
+
+  .zukan-spoiler-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .zukan-spoiler-label input {
+    accent-color: #4f46e5;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .zukan-detail-card {
+    display: none;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+    border: 1.5px solid #93c5fd;
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.1);
+    animation: fadeUp 0.18s ease;
+  }
+
+  .zukan-detail-card.show {
+    display: block;
+  }
+
+  .zukan-detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .zukan-detail-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .zukan-nav-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .zukan-nav-btn:hover {
+    background: var(--surface-sub);
+    border-color: var(--border-strong);
+  }
+
+  .zukan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    max-height: 410px;
+    overflow-y: auto;
+    padding: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .zukan-grid::-webkit-scrollbar { width: 6px; }
+  .zukan-grid::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+  .zukan-card {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 10px 11px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+  }
+
+  .zukan-card:hover:not(.locked) {
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 35, 66, 0.07);
+  }
+
+  .zukan-card.active {
+    border-color: #0284c7;
+    background: #f0f9ff;
+    box-shadow: 0 0 0 1.5px #0284c7;
+  }
+
+  .zukan-card.locked {
+    background: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    cursor: default;
+    opacity: 0.78;
+  }
+
+  .zukan-card.spoiler-view {
+    background: #fafafa;
+    border-style: dashed;
+  }
+
+  .zukan-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .zukan-no {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zukan-card-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.25;
+  }
+
+  .zukan-card-kana {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+
+  .zukan-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .zukan-unit-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .zukan-meta-text {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 680px) {
+    .zukan-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-height: 360px;
+    }
+  }
+
   /* Mobile Floating Submit Bar */
   .mobile-action-bar {
     display: none;
@@ -1450,6 +1765,10 @@
         <button class="mode-btn active" id="modeFreeBtn" type="button">フリー</button>
         <button class="mode-btn" id="modeChallengeBtn" type="button">5問チャレンジ</button>
       </div>
+      <button class="rule-trigger-btn zukan-trigger-btn" id="zukanBtn" type="button" title="283プロ アイドル図鑑">
+        <span>図鑑</span>
+        <span class="zukan-count-badge" id="zukanCountBadge">0/28</span>
+      </button>
       <button class="rule-trigger-btn" id="rulesBtn" type="button">
         <span>縛り設定</span>
         <span class="rule-count-badge" id="ruleCountBadge" style="display:none;">0</span>
@@ -1476,7 +1795,7 @@
   <section class="stats-bar" aria-label="ステータス">
     <div class="stat-card" id="timerCard">
       <span class="stat-label" id="timerLabel">開示ヒント</span>
-      <span class="stat-value accent" id="statRevealed">0 / 11</span>
+      <span class="stat-value accent" id="statRevealed">0 / 13</span>
     </div>
     <div class="stat-card">
       <span class="stat-label">連勝</span>
@@ -1626,7 +1945,7 @@
         <div class="toggle-card" id="toggleNumericOnly" role="switch" aria-checked="false" tabindex="0">
           <div class="toggle-info">
             <span class="toggle-title">数値データのみ</span>
-            <span class="toggle-desc">ユニット・出身地・CVを封印</span>
+            <span class="toggle-desc">ユニット・出身地・趣味・特技・CVを封印</span>
           </div>
           <span class="switch-pill"></span>
         </div>
@@ -1712,10 +2031,11 @@
     </div>
     <p>隠された283プロ所属アイドル（全28名）を、プロフィール情報から推理して当てるクイズゲームです。</p>
     <ul>
-      <li><strong>ヒントを開く：</strong>最初はユニット名を含め全11項目が伏せられています。気になる項目をタップして開示してください。</li>
-      <li><strong>ランク評価：</strong>開示ヒント数に応じて <strong>SS（0〜2個） / S（3〜4個） / A（5〜6個） / B（7〜8個） / C（9〜10個） / D（11個）</strong> が決まります。</li>
+      <li><strong>ヒントを開く：</strong>最初はユニット名を含め全13項目が伏せられています。気になる項目をタップして開示してください。</li>
+      <li><strong>ランク評価：</strong>開示ヒント数に応じて <strong>SS（0〜2個） / S（3〜4個） / A（5〜6個） / B（7〜9個） / C（10〜12個） / D（13個）</strong> が決まります。</li>
       <li><strong>縛りプレイ：</strong>ヘッダーの「縛り設定」から、一発勝負・数値データのみ・CV封印・ランダム開示・制限時間・ユニット限定などを自由に組み合わせられます。</li>
       <li><strong>5問チャレンジ：</strong>連続5問（対象アイドルが5名未満の場合は対象全員分）の合計スコアを競うモードです。</li>
+      <li><strong>アイドル図鑑：</strong>正解したアイドルは図鑑に登録され、最高ランク・最小ヒント数とともに全プロフィールをいつでも閲覧できます。</li>
     </ul>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
       <button class="btn" id="resetStatsBtn" type="button">通算記録をリセット</button>
@@ -1746,10 +2066,68 @@
   </div>
 </div>
 
+<!-- Zukan Modal -->
+<div class="modal-backdrop" id="zukanModal">
+  <div class="modal zukan-modal" role="dialog" aria-modal="true" aria-labelledby="zukanTitle">
+    <div class="modal-header">
+      <h2 id="zukanTitle">283プロ アイドル図鑑</h2>
+      <button class="modal-close-x" id="closeZukanX" type="button" aria-label="閉じる">×</button>
+    </div>
+
+    <div class="zukan-progress-card">
+      <div class="zukan-progress-top">
+        <span class="zukan-progress-title">図鑑コンプリート率</span>
+        <span class="zukan-progress-num" id="zukanProgressText">0 / 28名（0%）</span>
+      </div>
+      <div class="zukan-bar-track">
+        <div class="zukan-bar-fill" id="zukanBarFill"></div>
+      </div>
+      <div class="zukan-rank-summary" id="zukanRankSummary"></div>
+    </div>
+
+    <div class="zukan-detail-card" id="zukanDetailCard"></div>
+
+    <div class="zukan-controls">
+      <div class="zukan-top-row">
+        <div class="zukan-status-tabs" id="zukanStatusTabs" role="tablist" aria-label="登録状態絞り込み">
+          <button class="zukan-status-btn active" type="button" data-status="ALL">すべて</button>
+          <button class="zukan-status-btn" type="button" data-status="SOLVED">登録済</button>
+          <button class="zukan-status-btn" type="button" data-status="UNSOLVED">未登録</button>
+        </div>
+        <label class="zukan-spoiler-label">
+          <input type="checkbox" id="zukanSpoilerToggle">
+          <span>未登録も閲覧</span>
+        </label>
+      </div>
+
+      <div class="search-wrap" style="margin-bottom:0;">
+        <input
+          type="text"
+          id="zukanSearchInput"
+          class="search-input"
+          style="padding:8px 34px 8px 11px;font-size:14px;"
+          placeholder="名前・よみがな・出身地・趣味・特技・CVで検索"
+          autocomplete="off"
+        >
+        <button class="search-clear" id="zukanSearchClear" type="button" aria-label="検索クリア">×</button>
+      </div>
+
+      <div class="filter-tabs" id="zukanUnitTabs" style="margin-bottom:0;" role="tablist" aria-label="図鑑ユニット絞り込み"></div>
+    </div>
+
+    <div class="zukan-grid" id="zukanGrid"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap;">
+      <span style="font-size:11px;color:var(--text-muted);" id="zukanShownCount">28名表示</span>
+      <button class="btn btn-primary" id="closeZukanBtn" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const UNITS = [{"id": "illumine", "name": "イルミネーションスターズ", "short": "イルミネ", "era": "initial", "color": "#d99b00", "bg": "#fffbeb", "border": "#fde68a"}, {"id": "lantica", "name": "アンティーカ", "short": "アンティーカ", "era": "initial", "color": "#7c3aed", "bg": "#f5f3ff", "border": "#ddd6fe"}, {"id": "houkura", "name": "放課後クライマックスガールズ", "short": "放クラ", "era": "initial", "color": "#ea580c", "bg": "#fff7ed", "border": "#fed7aa"}, {"id": "alstroemeria", "name": "アルストロメリア", "short": "アルスト", "era": "initial", "color": "#db2777", "bg": "#fdf2f8", "border": "#fbcfe8"}, {"id": "straylight", "name": "ストレイライト", "short": "ストレイ", "era": "added", "color": "#dc2626", "bg": "#fef2f2", "border": "#fecaca"}, {"id": "noctchill", "name": "ノクチル", "short": "ノクチル", "era": "added", "color": "#0284c7", "bg": "#f0f9ff", "border": "#bae6fd"}, {"id": "shhis", "name": "シーズ", "short": "シーズ", "era": "added", "color": "#059669", "bg": "#ecfdf5", "border": "#a7f3d0"}, {"id": "cometik", "name": "コメティック", "short": "コメティック", "era": "added", "color": "#334155", "bg": "#f1f5f9", "border": "#cbd5e1"}];
 const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
-const IDOLS = [{"name": "櫻木真乃", "kana": "さくらぎまの", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "16歳", "birthday": "4月25日", "zodiac": "牡牛座", "height": "155cm", "weight": "48kg", "bwh": "B86 / W58 / H88", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "関根瞳"}, {"name": "風野灯織", "kana": "かざのひおり", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "15歳", "birthday": "3月4日", "zodiac": "魚座", "height": "154cm", "weight": "43kg", "bwh": "B75 / W55 / H78", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "近藤玲奈"}, {"name": "八宮めぐる", "kana": "はちみやめぐる", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "16歳", "birthday": "7月22日", "zodiac": "蟹座", "height": "157cm", "weight": "46kg", "bwh": "B90 / W59 / H89", "blood": "O型", "hand": "右利き", "origin": "マサチューセッツ", "cv": "峯田茉優"}, {"name": "月岡恋鐘", "kana": "つきおかこがね", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "19歳", "birthday": "2月25日", "zodiac": "魚座", "height": "165cm", "weight": "58kg", "bwh": "B93 / W60 / H91", "blood": "B型", "hand": "左利き", "origin": "長崎県", "cv": "礒部花凜"}, {"name": "田中摩美々", "kana": "たなかまみみ", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "18歳", "birthday": "5月24日", "zodiac": "双子座", "height": "161cm", "weight": "49kg", "bwh": "B81 / W56 / H83", "blood": "B型", "hand": "右利き", "origin": "神奈川県", "cv": "菅沼千紗"}, {"name": "白瀬咲耶", "kana": "しらせさくや", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "18歳", "birthday": "6月27日", "zodiac": "蟹座", "height": "175cm", "weight": "60kg", "bwh": "B91 / W58 / H87", "blood": "A型", "hand": "右利き", "origin": "高知県", "cv": "八巻アンナ"}, {"name": "三峰結華", "kana": "みつみねゆいか", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "19歳", "birthday": "1月16日", "zodiac": "山羊座", "height": "158cm", "weight": "44kg", "bwh": "B73 / W52 / H81", "blood": "O型", "hand": "右利き", "origin": "福島県", "cv": "希水しお（初代：成海瑠奈）"}, {"name": "幽谷霧子", "kana": "ゆうこくきりこ", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "17歳", "birthday": "9月23日", "zodiac": "天秤座", "height": "160cm", "weight": "51kg", "bwh": "B79 / W55 / H81", "blood": "AB型", "hand": "左利き", "origin": "青森県", "cv": "結名美月"}, {"name": "小宮果穂", "kana": "こみやかほ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "12歳", "birthday": "7月29日", "zodiac": "獅子座", "height": "163cm", "weight": "45kg", "bwh": "B80 / W57 / H83", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "河野ひより"}, {"name": "園田智代子", "kana": "そのだちよこ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "17歳", "birthday": "2月24日", "zodiac": "魚座", "height": "149cm", "weight": "46kg", "bwh": "B85 / W56 / H82", "blood": "A型", "hand": "右利き", "origin": "千葉県", "cv": "白石晴香"}, {"name": "西城樹里", "kana": "さいじょうじゅり", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "17歳", "birthday": "11月26日", "zodiac": "射手座", "height": "160cm", "weight": "48kg", "bwh": "B75 / W58 / H78", "blood": "O型", "hand": "右利き", "origin": "神奈川県", "cv": "永井真里子"}, {"name": "杜野凛世", "kana": "もりのりんぜ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "16歳", "birthday": "10月19日", "zodiac": "天秤座", "height": "155cm", "weight": "44kg", "bwh": "B70 / W54 / H78", "blood": "B型", "hand": "左利き", "origin": "鳥取県", "cv": "丸岡和佳奈"}, {"name": "有栖川夏葉", "kana": "ありすがわなつは", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "20歳", "birthday": "8月16日", "zodiac": "獅子座", "height": "168cm", "weight": "49kg", "bwh": "B85 / W58 / H84", "blood": "B型", "hand": "右利き", "origin": "愛知県", "cv": "涼本あきほ"}, {"name": "大崎甘奈", "kana": "おおさきあまな", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "17歳", "birthday": "12月25日", "zodiac": "山羊座", "height": "159cm", "weight": "43kg", "bwh": "B80 / W56 / H80", "blood": "A型", "hand": "右利き", "origin": "富山県", "cv": "黒木ほの香"}, {"name": "大崎甜花", "kana": "おおさきてんか", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "17歳", "birthday": "12月25日", "zodiac": "山羊座", "height": "159cm", "weight": "44kg", "bwh": "B81 / W58 / H83", "blood": "A型", "hand": "右利き", "origin": "富山県", "cv": "前川涼子"}, {"name": "桑山千雪", "kana": "くわやまちゆき", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "23歳", "birthday": "4月18日", "zodiac": "牡羊座", "height": "163cm", "weight": "47kg", "bwh": "B89 / W58 / H92", "blood": "A型", "hand": "右利き", "origin": "山口県", "cv": "芝崎典子"}, {"name": "芹沢あさひ", "kana": "せりざわあさひ", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "14歳", "birthday": "1月4日", "zodiac": "山羊座", "height": "153cm", "weight": "47kg", "bwh": "B78 / W58 / H77", "blood": "AB型", "hand": "両利き", "origin": "東京都", "cv": "田中有紀"}, {"name": "黛冬優子", "kana": "まゆずみふゆこ", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "19歳", "birthday": "12月4日", "zodiac": "射手座", "height": "163cm", "weight": "55kg", "bwh": "B78 / W59 / H81", "blood": "A型", "hand": "右利き", "origin": "茨城県", "cv": "幸村恵理"}, {"name": "和泉愛依", "kana": "いずみめい", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "18歳", "birthday": "8月2日", "zodiac": "獅子座", "height": "162cm", "weight": "51kg", "bwh": "B90 / W58 / H88", "blood": "O型", "hand": "右利き", "origin": "埼玉県", "cv": "北原沙弥香"}, {"name": "浅倉透", "kana": "あさくらとおる", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "17歳", "birthday": "5月4日", "zodiac": "牡牛座", "height": "160cm", "weight": "50kg", "bwh": "B82 / W57 / H78", "blood": "B型", "hand": "右利き", "origin": "東京都", "cv": "和久井優"}, {"name": "樋口円香", "kana": "ひぐちまどか", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "17歳", "birthday": "10月27日", "zodiac": "蠍座", "height": "159cm", "weight": "47kg", "bwh": "B79 / W55 / H79", "blood": "B型", "hand": "右利き", "origin": "東京都", "cv": "土屋李央"}, {"name": "福丸小糸", "kana": "ふくまるこいと", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "16歳", "birthday": "11月11日", "zodiac": "蠍座", "height": "148cm", "weight": "42kg", "bwh": "B71 / W54 / H73", "blood": "O型", "hand": "右利き", "origin": "東京都", "cv": "田嶌紗蘭"}, {"name": "市川雛菜", "kana": "いちかわひなな", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "15歳", "birthday": "3月17日", "zodiac": "魚座", "height": "165cm", "weight": "56kg", "bwh": "B87 / W60 / H86", "blood": "A型", "hand": "左利き", "origin": "神奈川県", "cv": "岡咲美保"}, {"name": "七草にちか", "kana": "ななくさにちか", "unitId": "shhis", "unit": "シーズ", "unitShort": "シーズ", "era": "added", "age": "16歳", "birthday": "7月26日", "zodiac": "獅子座", "height": "158cm", "weight": "48kg", "bwh": "B82 / W55 / H84", "blood": "O型", "hand": "右利き", "origin": "埼玉県", "cv": "紫月杏朱彩"}, {"name": "緋田美琴", "kana": "あけたみこと", "unitId": "shhis", "unit": "シーズ", "unitShort": "シーズ", "era": "added", "age": "24歳", "birthday": "9月8日", "zodiac": "乙女座", "height": "170cm", "weight": "54kg", "bwh": "B85 / W57 / H85", "blood": "B型", "hand": "右利き", "origin": "北海道", "cv": "山根綺"}, {"name": "斑鳩ルカ", "kana": "いかるがるか", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "20歳", "birthday": "1月31日", "zodiac": "水瓶座", "height": "161cm", "weight": "44kg", "bwh": "B76 / W54 / H78", "blood": "A型", "hand": "左利き", "origin": "神奈川県", "cv": "川口莉奈"}, {"name": "鈴木羽那", "kana": "すずきはな", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "18歳", "birthday": "10月2日", "zodiac": "天秤座", "height": "158cm", "weight": "49kg", "bwh": "B84 / W58 / H82", "blood": "O型", "hand": "右利き", "origin": "岡山県", "cv": "三川華月"}, {"name": "郁田はるき", "kana": "いくたはるき", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "17歳", "birthday": "4月5日", "zodiac": "牡羊座", "height": "156cm", "weight": "47kg", "bwh": "B82 / W57 / H83", "blood": "AB型", "hand": "右利き", "origin": "長野県", "cv": "小澤麗那"}];
+const IDOLS = [{"name": "櫻木真乃", "kana": "さくらぎまの", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "16歳", "birthday": "4月25日", "zodiac": "牡牛座", "height": "155cm", "weight": "48kg", "bwh": "B86 / W58 / H88", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "関根瞳", "hobby": "お出かけ、公園で日向ぼっこ", "skill": "鳥に好かれる"}, {"name": "風野灯織", "kana": "かざのひおり", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "15歳", "birthday": "3月4日", "zodiac": "魚座", "height": "154cm", "weight": "43kg", "bwh": "B75 / W55 / H78", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "近藤玲奈", "hobby": "音楽鑑賞、綺麗な景色を探すこと、占い", "skill": "料理、スケジュール管理"}, {"name": "八宮めぐる", "kana": "はちみやめぐる", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "16歳", "birthday": "7月22日", "zodiac": "蟹座", "height": "157cm", "weight": "46kg", "bwh": "B90 / W59 / H89", "blood": "O型", "hand": "右利き", "origin": "マサチューセッツ", "cv": "峯田茉優", "hobby": "人と話すこと、体を動かすこと", "skill": "スポーツ全般"}, {"name": "月岡恋鐘", "kana": "つきおかこがね", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "19歳", "birthday": "2月25日", "zodiac": "魚座", "height": "165cm", "weight": "58kg", "bwh": "B93 / W60 / H91", "blood": "B型", "hand": "左利き", "origin": "長崎県", "cv": "礒部花凜", "hobby": "うちの手料理、何でも絶品たい!", "skill": "そっくりな似顔絵ば描けるたい!"}, {"name": "田中摩美々", "kana": "たなかまみみ", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "18歳", "birthday": "5月24日", "zodiac": "双子座", "height": "161cm", "weight": "49kg", "bwh": "B81 / W56 / H83", "blood": "B型", "hand": "右利き", "origin": "神奈川県", "cv": "菅沼千紗", "hobby": "放浪、人をからかう", "skill": "自分で髪を切ること"}, {"name": "白瀬咲耶", "kana": "しらせさくや", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "18歳", "birthday": "6月27日", "zodiac": "蟹座", "height": "175cm", "weight": "60kg", "bwh": "B91 / W58 / H87", "blood": "A型", "hand": "右利き", "origin": "高知県", "cv": "八巻アンナ", "hobby": "色々な所に出かける", "skill": "自分を最大限カッコ良く見せる立ち振舞い"}, {"name": "三峰結華", "kana": "みつみねゆいか", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "19歳", "birthday": "1月16日", "zodiac": "山羊座", "height": "158cm", "weight": "44kg", "bwh": "B73 / W52 / H81", "blood": "O型", "hand": "右利き", "origin": "福島県", "cv": "希水しお（初代：成海瑠奈）", "hobby": "アイドルライブ鑑賞、カメラ、ゲーム、アニメ、読書", "skill": "勉強、推しに一早く認知されること"}, {"name": "幽谷霧子", "kana": "ゆうこくきりこ", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "17歳", "birthday": "9月23日", "zodiac": "天秤座", "height": "160cm", "weight": "51kg", "bwh": "B79 / W55 / H81", "blood": "AB型", "hand": "左利き", "origin": "青森県", "cv": "結名美月", "hobby": "かわいいもの全般の収集、手芸、献血", "skill": "包帯を綺麗に巻く、足音を立てない、リンゴの皮むき"}, {"name": "小宮果穂", "kana": "こみやかほ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "12歳", "birthday": "7月29日", "zodiac": "獅子座", "height": "163cm", "weight": "45kg", "bwh": "B80 / W57 / H83", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "河野ひより", "hobby": "日曜日朝の子供向け番組を見る事、グッズ集め", "skill": "好きな番組の決め台詞を数多く覚えている"}, {"name": "園田智代子", "kana": "そのだちよこ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "17歳", "birthday": "2月24日", "zodiac": "魚座", "height": "149cm", "weight": "46kg", "bwh": "B85 / W56 / H82", "blood": "A型", "hand": "右利き", "origin": "千葉県", "cv": "白石晴香", "hobby": "スイーツ店巡り", "skill": "たくさん食べられること"}, {"name": "西城樹里", "kana": "さいじょうじゅり", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "17歳", "birthday": "11月26日", "zodiac": "射手座", "height": "160cm", "weight": "48kg", "bwh": "B75 / W58 / H78", "blood": "O型", "hand": "右利き", "origin": "神奈川県", "cv": "永井真里子", "hobby": "洋楽、ゲーム", "skill": "スポーツ全般、（中2までは）バスケ"}, {"name": "杜野凛世", "kana": "もりのりんぜ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "16歳", "birthday": "10月19日", "zodiac": "天秤座", "height": "155cm", "weight": "44kg", "bwh": "B70 / W54 / H78", "blood": "B型", "hand": "左利き", "origin": "鳥取県", "cv": "丸岡和佳奈", "hobby": "少女漫画、芸道全般", "skill": "折り紙、百人一首"}, {"name": "有栖川夏葉", "kana": "ありすがわなつは", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "20歳", "birthday": "8月16日", "zodiac": "獅子座", "height": "168cm", "weight": "49kg", "bwh": "B85 / W58 / H84", "blood": "B型", "hand": "右利き", "origin": "愛知県", "cv": "涼本あきほ", "hobby": "トレーニング、ストレッチ", "skill": "トータルコーディネート"}, {"name": "大崎甘奈", "kana": "おおさきあまな", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "17歳", "birthday": "12月25日", "zodiac": "山羊座", "height": "159cm", "weight": "43kg", "bwh": "B80 / W56 / H80", "blood": "A型", "hand": "右利き", "origin": "富山県", "cv": "黒木ほの香", "hobby": "ショッピング、ネイル、自撮り", "skill": "早起き、倹約"}, {"name": "大崎甜花", "kana": "おおさきてんか", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "17歳", "birthday": "12月25日", "zodiac": "山羊座", "height": "159cm", "weight": "44kg", "bwh": "B81 / W58 / H83", "blood": "A型", "hand": "右利き", "origin": "富山県", "cv": "前川涼子", "hobby": "お昼寝、ネットサーフィン、アニメ、ゲーム", "skill": "特に無い"}, {"name": "桑山千雪", "kana": "くわやまちゆき", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "23歳", "birthday": "4月18日", "zodiac": "牡羊座", "height": "163cm", "weight": "47kg", "bwh": "B89 / W58 / H92", "blood": "A型", "hand": "右利き", "origin": "山口県", "cv": "芝崎典子", "hobby": "雑貨作り", "skill": "裁縫、道案内"}, {"name": "芹沢あさひ", "kana": "せりざわあさひ", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "14歳", "birthday": "1月4日", "zodiac": "山羊座", "height": "153cm", "weight": "47kg", "bwh": "B78 / W58 / H77", "blood": "AB型", "hand": "両利き", "origin": "東京都", "cv": "田中有紀", "hobby": "人間観察、人に話しかけること", "skill": "記憶力がいい"}, {"name": "黛冬優子", "kana": "まゆずみふゆこ", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "19歳", "birthday": "12月4日", "zodiac": "射手座", "height": "163cm", "weight": "55kg", "bwh": "B78 / W59 / H81", "blood": "A型", "hand": "右利き", "origin": "茨城県", "cv": "幸村恵理", "hobby": "お友達とおしゃべり♪", "skill": "みんなと仲良くなること♪"}, {"name": "和泉愛依", "kana": "いずみめい", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "18歳", "birthday": "8月2日", "zodiac": "獅子座", "height": "162cm", "weight": "51kg", "bwh": "B90 / W58 / H88", "blood": "O型", "hand": "右利き", "origin": "埼玉県", "cv": "北原沙弥香", "hobby": "友達と遊ぶ、最近の曲を聞く", "skill": "何時間でも電話できること"}, {"name": "浅倉透", "kana": "あさくらとおる", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "17歳", "birthday": "5月4日", "zodiac": "牡牛座", "height": "160cm", "weight": "50kg", "bwh": "B82 / W57 / H78", "blood": "B型", "hand": "右利き", "origin": "東京都", "cv": "和久井優", "hobby": "映画やドラマを見ること", "skill": "人の顔を覚えること"}, {"name": "樋口円香", "kana": "ひぐちまどか", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "17歳", "birthday": "10月27日", "zodiac": "蠍座", "height": "159cm", "weight": "47kg", "bwh": "B79 / W55 / H79", "blood": "B型", "hand": "右利き", "origin": "東京都", "cv": "土屋李央", "hobby": "別にないです", "skill": "別にないです"}, {"name": "福丸小糸", "kana": "ふくまるこいと", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "16歳", "birthday": "11月11日", "zodiac": "蠍座", "height": "148cm", "weight": "42kg", "bwh": "B71 / W54 / H73", "blood": "O型", "hand": "右利き", "origin": "東京都", "cv": "田嶌紗蘭", "hobby": "読書", "skill": "勉強"}, {"name": "市川雛菜", "kana": "いちかわひなな", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "15歳", "birthday": "3月17日", "zodiac": "魚座", "height": "165cm", "weight": "56kg", "bwh": "B87 / W60 / H86", "blood": "A型", "hand": "左利き", "origin": "神奈川県", "cv": "岡咲美保", "hobby": "なんでもそれなりに好き～", "skill": "なんでもそれなりにできる～"}, {"name": "七草にちか", "kana": "ななくさにちか", "unitId": "shhis", "unit": "シーズ", "unitShort": "シーズ", "era": "added", "age": "16歳", "birthday": "7月26日", "zodiac": "獅子座", "height": "158cm", "weight": "48kg", "bwh": "B82 / W55 / H84", "blood": "O型", "hand": "右利き", "origin": "埼玉県", "cv": "紫月杏朱彩", "hobby": "音楽鑑賞", "skill": "家事"}, {"name": "緋田美琴", "kana": "あけたみこと", "unitId": "shhis", "unit": "シーズ", "unitShort": "シーズ", "era": "added", "age": "24歳", "birthday": "9月8日", "zodiac": "乙女座", "height": "170cm", "weight": "54kg", "bwh": "B85 / W57 / H85", "blood": "B型", "hand": "右利き", "origin": "北海道", "cv": "山根綺", "hobby": "作詞作曲", "skill": "ダンスの振り付け"}, {"name": "斑鳩ルカ", "kana": "いかるがるか", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "20歳", "birthday": "1月31日", "zodiac": "水瓶座", "height": "161cm", "weight": "44kg", "bwh": "B76 / W54 / H78", "blood": "A型", "hand": "左利き", "origin": "神奈川県", "cv": "川口莉奈", "hobby": "ナシ", "skill": "ナシ"}, {"name": "鈴木羽那", "kana": "すずきはな", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "18歳", "birthday": "10月2日", "zodiac": "天秤座", "height": "158cm", "weight": "49kg", "bwh": "B84 / W58 / H82", "blood": "O型", "hand": "右利き", "origin": "岡山県", "cv": "三川華月", "hobby": "散歩", "skill": "おいしそうに食べること"}, {"name": "郁田はるき", "kana": "いくたはるき", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "17歳", "birthday": "4月5日", "zodiac": "牡羊座", "height": "156cm", "weight": "47kg", "bwh": "B82 / W57 / H83", "blood": "AB型", "hand": "右利き", "origin": "長野県", "cv": "小澤麗那", "hobby": "街歩き、整理整頓", "skill": "イラストを描くこと"}];
 
 const HINT_FIELDS = [
   { key: "blood",    label: "血液型",         wide: false, numeric: true },
@@ -1761,6 +2139,8 @@ const HINT_FIELDS = [
   { key: "birthday", label: "誕生日",         wide: false, numeric: true },
   { key: "origin",   label: "出身地",         wide: false, numeric: false },
   { key: "bwh",      label: "スリーサイズ",   wide: true,  numeric: true },
+  { key: "hobby",    label: "趣味",           wide: true,  numeric: false },
+  { key: "skill",    label: "特技",           wide: true,  numeric: false },
   { key: "unit",     label: "ユニット",       wide: true,  numeric: false },
   { key: "cv",       label: "CV（担当声優）", wide: true,  numeric: false },
 ];
@@ -1786,18 +2166,22 @@ const PRESETS = {
 const STORAGE_STATS_KEY = "sc_idol_quiz_stats_v1";
 const STORAGE_RULES_KEY = "sc_idol_quiz_rules_v1";
 
+const RANK_ORDER = ["SS", "S", "A", "B", "C", "D"];
+
 function loadStats() {
   try {
     const raw = localStorage.getItem(STORAGE_STATS_KEY);
-    if (!raw) return { wins: 0, streak: 0, best: 0 };
+    if (!raw) return { wins: 0, streak: 0, best: 0, zukan: {} };
     const parsed = JSON.parse(raw);
+    const zukan = (parsed.zukan && typeof parsed.zukan === "object") ? parsed.zukan : {};
     return {
       wins: Number(parsed.wins) || 0,
       streak: Number(parsed.streak) || 0,
       best: Number(parsed.best) || 0,
+      zukan,
     };
   } catch {
-    return { wins: 0, streak: 0, best: 0 };
+    return { wins: 0, streak: 0, best: 0, zukan: {} };
   }
 }
 
@@ -1937,8 +2321,8 @@ function getRankInfo(count, won) {
   if (count <= 2) return { rank: "SS", cls: "rank-ss", score: 100 };
   if (count <= 4) return { rank: "S",  cls: "rank-s",  score: 85 };
   if (count <= 6) return { rank: "A",  cls: "rank-a",  score: 70 };
-  if (count <= 8) return { rank: "B",  cls: "rank-b",  score: 55 };
-  if (count <= 10) return { rank: "C", cls: "rank-c",  score: 40 };
+  if (count <= 9) return { rank: "B",  cls: "rank-b",  score: 55 };
+  if (count <= 12) return { rank: "C", cls: "rank-c",  score: 40 };
   return { rank: "D", cls: "rank-d", score: 20 };
 }
 
@@ -2085,6 +2469,14 @@ function updateHeaderStats() {
   statStreak.textContent = stats.streak;
   statWins.textContent = stats.wins;
   statBest.textContent = stats.best;
+
+  const solvedNum = Object.keys(stats.zukan || {}).length;
+  const zukanBadge = $("zukanCountBadge");
+  const zukanBtnEl = $("zukanBtn");
+  if (zukanBadge && zukanBtnEl) {
+    zukanBadge.textContent = `${solvedNum}/${IDOLS.length}`;
+    zukanBtnEl.classList.toggle("complete", solvedNum >= IDOLS.length);
+  }
 
   const expected = getRankInfo(revealedKeys.size, true);
   expectedRankBadge.className = `badge-pill ${expected.cls}`;
@@ -2329,7 +2721,22 @@ function endRound(won, reason = "") {
     stats.wins += 1;
     stats.streak += 1;
     if (stats.streak > stats.best) stats.best = stats.streak;
-    showFeedback(`正解！ ${usedCount}個のヒントで「${currentIdol.name}」を見抜きました（ランク ${info.rank}）`, "success");
+
+    if (!stats.zukan) stats.zukan = {};
+    const prevEntry = stats.zukan[currentIdol.name];
+    const isNewZukan = !prevEntry;
+    const betterRank = (!prevEntry || RANK_ORDER.indexOf(info.rank) < RANK_ORDER.indexOf(prevEntry.bestRank))
+      ? info.rank
+      : prevEntry.bestRank;
+    const bestHints = prevEntry ? Math.min(prevEntry.minHints, usedCount) : usedCount;
+    stats.zukan[currentIdol.name] = {
+      count: (prevEntry ? prevEntry.count : 0) + 1,
+      bestRank: betterRank,
+      minHints: bestHints,
+    };
+
+    const newTag = isNewZukan ? "【NEW! 図鑑登録】" : "";
+    showFeedback(`正解！${newTag} ${usedCount}個のヒントで「${currentIdol.name}」を見抜きました（ランク ${info.rank}）`, "success");
   } else {
     stats.streak = 0;
     if (reason === "timeout") {
@@ -2372,6 +2779,8 @@ function endRound(won, reason = "") {
     <div class="result-profile-item"><span class="result-profile-key">スリーサイズ</span><span class="result-profile-val">${currentIdol.bwh}</span></div>
     <div class="result-profile-item"><span class="result-profile-key">出身地</span><span class="result-profile-val">${currentIdol.origin}</span></div>
     <div class="result-profile-item"><span class="result-profile-key">CV</span><span class="result-profile-val">${currentIdol.cv}</span></div>
+    <div class="result-profile-item wide"><span class="result-profile-key">趣味</span><span class="result-profile-val">${currentIdol.hobby}</span></div>
+    <div class="result-profile-item wide"><span class="result-profile-key">特技</span><span class="result-profile-val">${currentIdol.skill}</span></div>
   `;
 
   $("nextRoundBtn").textContent = (mode === "challenge" && challengeIndex >= challengeTotal - 1)
@@ -2422,7 +2831,8 @@ function buildSingleShareText() {
   const rank = $("resultRankPill").textContent;
   const activeLabels = getActiveRuleLabels(rules);
   const ruleLine = activeLabels.length ? `\n縛り：${activeLabels.join(" / ")}` : "";
-  return `シャニマス アイドルあてゲーム\n${roundWon ? "正解！" : "惜しくも不正解…"}【${rank}】${ruleLine}\n連勝記録：${stats.streak}（ベスト：${stats.best}）\n#シャニマス #シャイニーカラーズ`;
+  const zukanCount = Object.keys(stats.zukan || {}).length;
+  return `シャニマス アイドルあてゲーム\n${roundWon ? "正解！" : "惜しくも不正解…"}【${rank}】${ruleLine}\n図鑑登録：${zukanCount}/${IDOLS.length}名｜連勝：${stats.streak}\n#シャニマス #シャイニーカラーズ`;
 }
 
 function buildChallengeShareText() {
@@ -2431,7 +2841,8 @@ function buildChallengeShareText() {
   const ranks = challengeResults.map(r => r.won ? r.rank : "×").join(" / ");
   const activeLabels = getActiveRuleLabels(rules);
   const ruleLine = activeLabels.length ? `\n縛り：${activeLabels.join(" / ")}` : "";
-  return `シャニマス アイドルあてゲーム ${challengeTotal}問チャレンジ\nスコア：${total} / ${challengeTotal * 100} pt（${wins}/${challengeTotal}問正解）\n結果：[ ${ranks} ]${ruleLine}\n#シャニマス #シャイニーカラーズ`;
+  const zukanCount = Object.keys(stats.zukan || {}).length;
+  return `シャニマス アイドルあてゲーム ${challengeTotal}問チャレンジ\nスコア：${total} / ${challengeTotal * 100} pt（${wins}/${challengeTotal}問正解）\n結果：[ ${ranks} ]${ruleLine}\n図鑑登録：${zukanCount}/${IDOLS.length}名\n#シャニマス #シャイニーカラーズ`;
 }
 
 async function copyText(text, btn) {
@@ -2675,11 +3086,268 @@ $("closeSummaryX").addEventListener("click", () => summaryModal.classList.remove
 summaryModal.addEventListener("click", (e) => { if (e.target === summaryModal) summaryModal.classList.remove("show"); });
 
 $("resetStatsBtn").addEventListener("click", () => {
-  if (confirm("通算正解数・連勝記録をリセットしますか？")) {
-    stats = { wins: 0, streak: 0, best: 0 };
+  if (confirm("通算正解数・連勝記録・アイドル図鑑の登録データをリセットしますか？")) {
+    stats = { wins: 0, streak: 0, best: 0, zukan: {} };
     saveStats(stats);
     updateHeaderStats();
+    if ($("zukanModal").classList.contains("show")) {
+      selectedZukanIdolName = null;
+      renderZukanModal();
+    }
   }
+});
+
+/* Zukan (Idol Encyclopedia) Logic */
+const zukanModal = $("zukanModal");
+let zukanStatusFilter = "ALL";
+let zukanUnitFilter = "ALL";
+let selectedZukanIdolName = null;
+
+function buildZukanUnitTabs() {
+  const wrap = $("zukanUnitTabs");
+  wrap.innerHTML = "";
+  const tabs = [{ id: "ALL", label: "全員" }, ...UNITS.map(u => ({ id: u.id, label: u.short }))];
+  for (const t of tabs) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-tab" + (zukanUnitFilter === t.id ? " active" : "");
+    btn.dataset.filter = t.id;
+    btn.textContent = t.label;
+    btn.addEventListener("click", () => {
+      zukanUnitFilter = t.id;
+      wrap.querySelectorAll(".filter-tab").forEach(b => b.classList.toggle("active", b.dataset.filter === t.id));
+      renderZukanModal();
+    });
+    wrap.appendChild(btn);
+  }
+}
+
+function getFilteredZukanIdols() {
+  const q = normalizeText($("zukanSearchInput").value.trim());
+  const spoiler = $("zukanSpoilerToggle").checked;
+  const zukan = stats.zukan || {};
+
+  return IDOLS.map((idol, idx) => ({ idol, no: idx + 1, entry: zukan[idol.name] || null }))
+    .filter(({ idol, entry }) => {
+      if (zukanUnitFilter !== "ALL" && idol.unitId !== zukanUnitFilter) return false;
+      if (zukanStatusFilter === "SOLVED" && !entry) return false;
+      if (zukanStatusFilter === "UNSOLVED" && entry) return false;
+      if (q) {
+        if (!entry && !spoiler) return false;
+        const hay = normalizeText(
+          idol.name + idol.kana + idol.unit + idol.unitShort +
+          idol.origin + idol.hobby + idol.skill + idol.cv + idol.blood + idol.zodiac
+        );
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+}
+
+function renderZukanDetail(visibleItems) {
+  const detailCard = $("zukanDetailCard");
+  const zukan = stats.zukan || {};
+  const spoiler = $("zukanSpoilerToggle").checked;
+
+  if (!selectedZukanIdolName) {
+    detailCard.classList.remove("show");
+    detailCard.innerHTML = "";
+    return;
+  }
+
+  const idx = IDOLS.findIndex(i => i.name === selectedZukanIdolName);
+  if (idx === -1) {
+    detailCard.classList.remove("show");
+    return;
+  }
+  const idol = IDOLS[idx];
+  const entry = zukan[idol.name];
+  if (!entry && !spoiler) {
+    detailCard.classList.remove("show");
+    return;
+  }
+
+  const rankCls = entry ? `rank-${entry.bestRank.toLowerCase()}` : "rank-d";
+  const recordBadge = entry
+    ? `<span class="badge-pill ${rankCls}">最高 ${entry.bestRank}（最小${entry.minHints}ヒント・${entry.count}回正解）</span>`
+    : `<span class="badge-pill">未登録（閲覧モード）</span>`;
+
+  const visIdx = visibleItems.findIndex(v => v.idol.name === idol.name);
+  const hasNav = visibleItems.length > 1 && visIdx !== -1;
+
+  detailCard.classList.add("show");
+  detailCard.innerHTML = `
+    <div class="zukan-detail-head">
+      <div>
+        <div style="font-size:11px;font-weight:800;color:var(--text-muted);">No.${String(idx + 1).padStart(2, "0")} ｜ ${idol.kana}</div>
+        <div style="font-size:20px;font-weight:900;letter-spacing:-0.02em;line-height:1.25;">${idol.name}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="unit-pill ${idol.unitId}"><span class="dot ${idol.unitId}"></span>${idol.unit}</span>
+        ${recordBadge}
+      </div>
+    </div>
+    <div class="result-profile-grid" style="margin:8px 0;">
+      <div class="result-profile-item"><span class="result-profile-key">年齢 / 誕生日</span><span class="result-profile-val">${idol.age} / ${idol.birthday}（${idol.zodiac}）</span></div>
+      <div class="result-profile-item"><span class="result-profile-key">血液型 / 利き手</span><span class="result-profile-val">${idol.blood} / ${idol.hand}</span></div>
+      <div class="result-profile-item"><span class="result-profile-key">身長 / 体重</span><span class="result-profile-val">${idol.height} / ${idol.weight}</span></div>
+      <div class="result-profile-item"><span class="result-profile-key">スリーサイズ</span><span class="result-profile-val">${idol.bwh}</span></div>
+      <div class="result-profile-item"><span class="result-profile-key">出身地</span><span class="result-profile-val">${idol.origin}</span></div>
+      <div class="result-profile-item"><span class="result-profile-key">CV</span><span class="result-profile-val">${idol.cv}</span></div>
+      <div class="result-profile-item wide"><span class="result-profile-key">趣味</span><span class="result-profile-val">${idol.hobby}</span></div>
+      <div class="result-profile-item wide"><span class="result-profile-key">特技</span><span class="result-profile-val">${idol.skill}</span></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div class="zukan-detail-nav">
+        ${hasNav ? `<button class="zukan-nav-btn" type="button" id="zukanPrevBtn">← 前のアイドル</button>
+                  <button class="zukan-nav-btn" type="button" id="zukanNextBtn">次のアイドル →</button>` : ""}
+      </div>
+      <button class="zukan-nav-btn" type="button" id="zukanCloseDetailBtn">詳細を閉じる</button>
+    </div>
+  `;
+
+  $("zukanCloseDetailBtn").addEventListener("click", () => {
+    selectedZukanIdolName = null;
+    renderZukanModal();
+  });
+
+  if (hasNav) {
+    $("zukanPrevBtn").addEventListener("click", () => {
+      const prev = visibleItems[(visIdx - 1 + visibleItems.length) % visibleItems.length];
+      selectedZukanIdolName = prev.idol.name;
+      renderZukanModal();
+    });
+    $("zukanNextBtn").addEventListener("click", () => {
+      const next = visibleItems[(visIdx + 1) % visibleItems.length];
+      selectedZukanIdolName = next.idol.name;
+      renderZukanModal();
+    });
+  }
+}
+
+function renderZukanModal() {
+  const zukan = stats.zukan || {};
+  const solvedCount = Object.keys(zukan).length;
+  const totalCount = IDOLS.length;
+  const pct = Math.round((solvedCount / totalCount) * 100);
+  const spoiler = $("zukanSpoilerToggle").checked;
+
+  $("zukanProgressText").textContent = `${solvedCount} / ${totalCount}名（${pct}%）`;
+  $("zukanBarFill").style.width = `${pct}%`;
+
+  // Rank breakdown
+  const rankCounts = { SS: 0, S: 0, A: 0, B: 0, C: 0, D: 0 };
+  Object.values(zukan).forEach(v => {
+    if (rankCounts[v.bestRank] !== undefined) rankCounts[v.bestRank] += 1;
+  });
+  $("zukanRankSummary").innerHTML = `<span>最高ランク内訳：</span>` +
+    RANK_ORDER.map(r => `<span class="badge-pill rank-${r.toLowerCase()}" style="padding:1px 7px;font-size:10px;">${r}: ${rankCounts[r]}</span>`).join("");
+
+  // Status tab counts
+  $("zukanStatusTabs").querySelectorAll(".zukan-status-btn").forEach(btn => {
+    const st = btn.dataset.status;
+    btn.classList.toggle("active", st === zukanStatusFilter);
+    if (st === "ALL") btn.textContent = `すべて (${totalCount})`;
+    else if (st === "SOLVED") btn.textContent = `登録済 (${solvedCount})`;
+    else if (st === "UNSOLVED") btn.textContent = `未登録 (${totalCount - solvedCount})`;
+  });
+
+  const items = getFilteredZukanIdols();
+  const selectableItems = items.filter(it => it.entry || spoiler);
+  renderZukanDetail(selectableItems);
+
+  const grid = $("zukanGrid");
+  grid.innerHTML = "";
+  $("zukanShownCount").textContent = `${items.length}名表示（カードをタップで詳細表示）`;
+
+  if (items.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-list";
+    empty.textContent = "条件に一致するアイドルがいません";
+    grid.appendChild(empty);
+    return;
+  }
+
+  for (const { idol, no, entry } of items) {
+    const unlocked = !!entry || spoiler;
+    const isActive = selectedZukanIdolName === idol.name && unlocked;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "zukan-card" + (!unlocked ? " locked" : (!entry ? " spoiler-view" : "")) + (isActive ? " active" : "");
+
+    const noStr = `No.${String(no).padStart(2, "0")}`;
+    if (!unlocked) {
+      card.disabled = true;
+      card.innerHTML = `
+        <div class="zukan-card-top">
+          <span class="zukan-no">${noStr}</span>
+          <span class="badge-pill" style="font-size:9.5px;padding:1px 6px;">未登録</span>
+        </div>
+        <div class="zukan-card-name" style="color:var(--text-muted);">？？？</div>
+        <div class="zukan-card-kana">クイズに正解すると解放</div>
+        <div class="zukan-card-foot">
+          <span class="zukan-unit-tag"><span class="dot ${idol.unitId}"></span>${idol.unitShort}</span>
+        </div>
+      `;
+    } else {
+      const badgeHtml = entry
+        ? `<span class="badge-pill rank-${entry.bestRank.toLowerCase()}" style="font-size:10px;padding:1px 6px;">${entry.bestRank}</span>`
+        : `<span class="badge-pill" style="font-size:9.5px;padding:1px 6px;">未登録</span>`;
+      const metaText = entry ? `${entry.count}回正解` : "閲覧中";
+      card.innerHTML = `
+        <div class="zukan-card-top">
+          <span class="zukan-no">${noStr}</span>
+          ${badgeHtml}
+        </div>
+        <div class="zukan-card-name">${idol.name}</div>
+        <div class="zukan-card-kana">${idol.kana}</div>
+        <div class="zukan-card-foot">
+          <span class="zukan-unit-tag"><span class="dot ${idol.unitId}"></span>${idol.unitShort}</span>
+          <span class="zukan-meta-text">${metaText}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        selectedZukanIdolName = (selectedZukanIdolName === idol.name) ? null : idol.name;
+        renderZukanModal();
+        if (selectedZukanIdolName) {
+          $("zukanDetailCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+    grid.appendChild(card);
+  }
+}
+
+$("zukanBtn").addEventListener("click", () => {
+  buildZukanUnitTabs();
+  renderZukanModal();
+  zukanModal.classList.add("show");
+});
+$("closeZukanX").addEventListener("click", () => zukanModal.classList.remove("show"));
+$("closeZukanBtn").addEventListener("click", () => zukanModal.classList.remove("show"));
+zukanModal.addEventListener("click", (e) => { if (e.target === zukanModal) zukanModal.classList.remove("show"); });
+
+$("zukanStatusTabs").querySelectorAll(".zukan-status-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    zukanStatusFilter = btn.dataset.status;
+    renderZukanModal();
+  });
+});
+
+$("zukanSpoilerToggle").addEventListener("change", () => {
+  renderZukanModal();
+});
+
+$("zukanSearchInput").addEventListener("input", () => {
+  $("zukanSearchClear").classList.toggle("show", $("zukanSearchInput").value.length > 0);
+  renderZukanModal();
+});
+
+$("zukanSearchClear").addEventListener("click", () => {
+  $("zukanSearchInput").value = "";
+  $("zukanSearchClear").classList.remove("show");
+  renderZukanModal();
+  $("zukanSearchInput").focus();
 });
 
 // Init
