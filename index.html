@@ -1476,7 +1476,7 @@
   <section class="stats-bar" aria-label="ステータス">
     <div class="stat-card" id="timerCard">
       <span class="stat-label" id="timerLabel">開示ヒント</span>
-      <span class="stat-value accent" id="statRevealed">1 / 11</span>
+      <span class="stat-value accent" id="statRevealed">0 / 11</span>
     </div>
     <div class="stat-card">
       <span class="stat-label">連勝</span>
@@ -1507,7 +1507,7 @@
       </div>
 
       <div class="guide-note">
-        <span id="guideNoteText">気になる項目をタップして開示できます。少ないヒントで当てるほど高評価！</span>
+        <span id="guideNoteText">全項目が伏せられています。気になる項目をタップして開示してください（少ないほど高評価！）</span>
         <span class="limit-pill" id="hintLimitPill" style="display:none;"></span>
       </div>
 
@@ -1642,7 +1642,7 @@
         <div class="toggle-card" id="toggleRandomOnly" role="switch" aria-checked="false" tabindex="0">
           <div class="toggle-info">
             <span class="toggle-title">ランダム開示</span>
-            <span class="toggle-desc">カード選択不可・最初の1枚もランダム</span>
+            <span class="toggle-desc">カード選択不可・「ランダムに1つ開く」のみ使用可</span>
           </div>
           <span class="switch-pill"></span>
         </div>
@@ -1712,8 +1712,8 @@
     </div>
     <p>隠された283プロ所属アイドル（全28名）を、プロフィール情報から推理して当てるクイズゲームです。</p>
     <ul>
-      <li><strong>ヒントを開く：</strong>伏せられている項目をタップすると中身が開示されます（全11項目）。</li>
-      <li><strong>ランク評価：</strong>開示ヒント数に応じて <strong>SS（1〜2個） / S（3〜4個） / A（5〜6個） / B（7〜8個） / C（9〜10個） / D（11個）</strong> が決まります。</li>
+      <li><strong>ヒントを開く：</strong>最初はユニット名を含め全11項目が伏せられています。気になる項目をタップして開示してください。</li>
+      <li><strong>ランク評価：</strong>開示ヒント数に応じて <strong>SS（0〜2個） / S（3〜4個） / A（5〜6個） / B（7〜8個） / C（9〜10個） / D（11個）</strong> が決まります。</li>
       <li><strong>縛りプレイ：</strong>ヘッダーの「縛り設定」から、一発勝負・数値データのみ・CV封印・ランダム開示・制限時間・ユニット限定などを自由に組み合わせられます。</li>
       <li><strong>5問チャレンジ：</strong>連続5問（対象アイドルが5名未満の場合は対象全員分）の合計スコアを競うモードです。</li>
     </ul>
@@ -1752,16 +1752,16 @@ const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
 const IDOLS = [{"name": "櫻木真乃", "kana": "さくらぎまの", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "16歳", "birthday": "4月25日", "zodiac": "牡牛座", "height": "155cm", "weight": "48kg", "bwh": "B86 / W58 / H88", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "関根瞳"}, {"name": "風野灯織", "kana": "かざのひおり", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "15歳", "birthday": "3月4日", "zodiac": "魚座", "height": "154cm", "weight": "43kg", "bwh": "B75 / W55 / H78", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "近藤玲奈"}, {"name": "八宮めぐる", "kana": "はちみやめぐる", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "16歳", "birthday": "7月22日", "zodiac": "蟹座", "height": "157cm", "weight": "46kg", "bwh": "B90 / W59 / H89", "blood": "O型", "hand": "右利き", "origin": "マサチューセッツ", "cv": "峯田茉優"}, {"name": "月岡恋鐘", "kana": "つきおかこがね", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "19歳", "birthday": "2月25日", "zodiac": "魚座", "height": "165cm", "weight": "58kg", "bwh": "B93 / W60 / H91", "blood": "B型", "hand": "左利き", "origin": "長崎県", "cv": "礒部花凜"}, {"name": "田中摩美々", "kana": "たなかまみみ", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "18歳", "birthday": "5月24日", "zodiac": "双子座", "height": "161cm", "weight": "49kg", "bwh": "B81 / W56 / H83", "blood": "B型", "hand": "右利き", "origin": "神奈川県", "cv": "菅沼千紗"}, {"name": "白瀬咲耶", "kana": "しらせさくや", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "18歳", "birthday": "6月27日", "zodiac": "蟹座", "height": "175cm", "weight": "60kg", "bwh": "B91 / W58 / H87", "blood": "A型", "hand": "右利き", "origin": "高知県", "cv": "八巻アンナ"}, {"name": "三峰結華", "kana": "みつみねゆいか", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "19歳", "birthday": "1月16日", "zodiac": "山羊座", "height": "158cm", "weight": "44kg", "bwh": "B73 / W52 / H81", "blood": "O型", "hand": "右利き", "origin": "福島県", "cv": "希水しお（初代：成海瑠奈）"}, {"name": "幽谷霧子", "kana": "ゆうこくきりこ", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "17歳", "birthday": "9月23日", "zodiac": "天秤座", "height": "160cm", "weight": "51kg", "bwh": "B79 / W55 / H81", "blood": "AB型", "hand": "左利き", "origin": "青森県", "cv": "結名美月"}, {"name": "小宮果穂", "kana": "こみやかほ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "12歳", "birthday": "7月29日", "zodiac": "獅子座", "height": "163cm", "weight": "45kg", "bwh": "B80 / W57 / H83", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "河野ひより"}, {"name": "園田智代子", "kana": "そのだちよこ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "17歳", "birthday": "2月24日", "zodiac": "魚座", "height": "149cm", "weight": "46kg", "bwh": "B85 / W56 / H82", "blood": "A型", "hand": "右利き", "origin": "千葉県", "cv": "白石晴香"}, {"name": "西城樹里", "kana": "さいじょうじゅり", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "17歳", "birthday": "11月26日", "zodiac": "射手座", "height": "160cm", "weight": "48kg", "bwh": "B75 / W58 / H78", "blood": "O型", "hand": "右利き", "origin": "神奈川県", "cv": "永井真里子"}, {"name": "杜野凛世", "kana": "もりのりんぜ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "16歳", "birthday": "10月19日", "zodiac": "天秤座", "height": "155cm", "weight": "44kg", "bwh": "B70 / W54 / H78", "blood": "B型", "hand": "左利き", "origin": "鳥取県", "cv": "丸岡和佳奈"}, {"name": "有栖川夏葉", "kana": "ありすがわなつは", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "20歳", "birthday": "8月16日", "zodiac": "獅子座", "height": "168cm", "weight": "49kg", "bwh": "B85 / W58 / H84", "blood": "B型", "hand": "右利き", "origin": "愛知県", "cv": "涼本あきほ"}, {"name": "大崎甘奈", "kana": "おおさきあまな", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "17歳", "birthday": "12月25日", "zodiac": "山羊座", "height": "159cm", "weight": "43kg", "bwh": "B80 / W56 / H80", "blood": "A型", "hand": "右利き", "origin": "富山県", "cv": "黒木ほの香"}, {"name": "大崎甜花", "kana": "おおさきてんか", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "17歳", "birthday": "12月25日", "zodiac": "山羊座", "height": "159cm", "weight": "44kg", "bwh": "B81 / W58 / H83", "blood": "A型", "hand": "右利き", "origin": "富山県", "cv": "前川涼子"}, {"name": "桑山千雪", "kana": "くわやまちゆき", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "23歳", "birthday": "4月18日", "zodiac": "牡羊座", "height": "163cm", "weight": "47kg", "bwh": "B89 / W58 / H92", "blood": "A型", "hand": "右利き", "origin": "山口県", "cv": "芝崎典子"}, {"name": "芹沢あさひ", "kana": "せりざわあさひ", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "14歳", "birthday": "1月4日", "zodiac": "山羊座", "height": "153cm", "weight": "47kg", "bwh": "B78 / W58 / H77", "blood": "AB型", "hand": "両利き", "origin": "東京都", "cv": "田中有紀"}, {"name": "黛冬優子", "kana": "まゆずみふゆこ", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "19歳", "birthday": "12月4日", "zodiac": "射手座", "height": "163cm", "weight": "55kg", "bwh": "B78 / W59 / H81", "blood": "A型", "hand": "右利き", "origin": "茨城県", "cv": "幸村恵理"}, {"name": "和泉愛依", "kana": "いずみめい", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "18歳", "birthday": "8月2日", "zodiac": "獅子座", "height": "162cm", "weight": "51kg", "bwh": "B90 / W58 / H88", "blood": "O型", "hand": "右利き", "origin": "埼玉県", "cv": "北原沙弥香"}, {"name": "浅倉透", "kana": "あさくらとおる", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "17歳", "birthday": "5月4日", "zodiac": "牡牛座", "height": "160cm", "weight": "50kg", "bwh": "B82 / W57 / H78", "blood": "B型", "hand": "右利き", "origin": "東京都", "cv": "和久井優"}, {"name": "樋口円香", "kana": "ひぐちまどか", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "17歳", "birthday": "10月27日", "zodiac": "蠍座", "height": "159cm", "weight": "47kg", "bwh": "B79 / W55 / H79", "blood": "B型", "hand": "右利き", "origin": "東京都", "cv": "土屋李央"}, {"name": "福丸小糸", "kana": "ふくまるこいと", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "16歳", "birthday": "11月11日", "zodiac": "蠍座", "height": "148cm", "weight": "42kg", "bwh": "B71 / W54 / H73", "blood": "O型", "hand": "右利き", "origin": "東京都", "cv": "田嶌紗蘭"}, {"name": "市川雛菜", "kana": "いちかわひなな", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "15歳", "birthday": "3月17日", "zodiac": "魚座", "height": "165cm", "weight": "56kg", "bwh": "B87 / W60 / H86", "blood": "A型", "hand": "左利き", "origin": "神奈川県", "cv": "岡咲美保"}, {"name": "七草にちか", "kana": "ななくさにちか", "unitId": "shhis", "unit": "シーズ", "unitShort": "シーズ", "era": "added", "age": "16歳", "birthday": "7月26日", "zodiac": "獅子座", "height": "158cm", "weight": "48kg", "bwh": "B82 / W55 / H84", "blood": "O型", "hand": "右利き", "origin": "埼玉県", "cv": "紫月杏朱彩"}, {"name": "緋田美琴", "kana": "あけたみこと", "unitId": "shhis", "unit": "シーズ", "unitShort": "シーズ", "era": "added", "age": "24歳", "birthday": "9月8日", "zodiac": "乙女座", "height": "170cm", "weight": "54kg", "bwh": "B85 / W57 / H85", "blood": "B型", "hand": "右利き", "origin": "北海道", "cv": "山根綺"}, {"name": "斑鳩ルカ", "kana": "いかるがるか", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "20歳", "birthday": "1月31日", "zodiac": "水瓶座", "height": "161cm", "weight": "44kg", "bwh": "B76 / W54 / H78", "blood": "A型", "hand": "左利き", "origin": "神奈川県", "cv": "川口莉奈"}, {"name": "鈴木羽那", "kana": "すずきはな", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "18歳", "birthday": "10月2日", "zodiac": "天秤座", "height": "158cm", "weight": "49kg", "bwh": "B84 / W58 / H82", "blood": "O型", "hand": "右利き", "origin": "岡山県", "cv": "三川華月"}, {"name": "郁田はるき", "kana": "いくたはるき", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "17歳", "birthday": "4月5日", "zodiac": "牡羊座", "height": "156cm", "weight": "47kg", "bwh": "B82 / W57 / H83", "blood": "AB型", "hand": "右利き", "origin": "長野県", "cv": "小澤麗那"}];
 
 const HINT_FIELDS = [
-  { key: "unit",     label: "ユニット",       wide: true,  numeric: false },
   { key: "blood",    label: "血液型",         wide: false, numeric: true },
   { key: "hand",     label: "利き手",         wide: false, numeric: true },
   { key: "zodiac",   label: "星座",           wide: false, numeric: true },
   { key: "age",      label: "年齢",           wide: false, numeric: true },
   { key: "height",   label: "身長",           wide: false, numeric: true },
   { key: "weight",   label: "体重",           wide: false, numeric: true },
-  { key: "bwh",      label: "スリーサイズ",   wide: false, numeric: true },
   { key: "birthday", label: "誕生日",         wide: false, numeric: true },
   { key: "origin",   label: "出身地",         wide: false, numeric: false },
+  { key: "bwh",      label: "スリーサイズ",   wide: true,  numeric: true },
+  { key: "unit",     label: "ユニット",       wide: true,  numeric: false },
   { key: "cv",       label: "CV（担当声優）", wide: true,  numeric: false },
 ];
 
@@ -2040,14 +2040,7 @@ function startRound(forcedIdol = null) {
   roundWon = false;
   roundEndReason = "";
 
-  // Initial reveal
-  const allowed = getAllowedFields(rules);
-  if (rules.randomOnly || rules.numericOnly) {
-    const first = allowed[Math.floor(Math.random() * allowed.length)];
-    revealedKeys.add(first.key);
-  } else {
-    revealedKeys.add("unit");
-  }
+  // All hints start hidden (including unit)
 
   searchInput.value = "";
   searchClearBtn.classList.remove("show");
@@ -2148,7 +2141,9 @@ function renderHintBoard() {
   const maxLimit = getEffectiveHintLimit(rules);
 
   if (rules.randomOnly) {
-    guideNoteText.textContent = "【ランダム開示中】カードの直接選択は不可。「ランダムに1つ開く」のみ使用できます。";
+    guideNoteText.textContent = "【ランダム開示中】カードの直接選択は不可。「ランダムに1つ開く」を押してヒントを開いてください。";
+  } else if (revealedKeys.size === 0 && !roundEnded) {
+    guideNoteText.textContent = "全項目が伏せられています。気になる項目をタップして開示してください（少ないほど高評価！）";
   } else {
     guideNoteText.textContent = "気になる項目をタップして開示できます。少ないヒントで当てるほど高評価！";
   }
