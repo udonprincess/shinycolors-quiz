@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>シャニマス アイドルあてゲーム｜283プロダクション</title>
+<style>
+  :root {
+    --bg: #f3f7fc;
+    --surface: #ffffff;
+    --surface-sub: #f6f9fd;
+    --border: #dfe8f3;
+    --border-strong: #c8d7e8;
+    --text: #1c2433;
+    --text-sub: #58657a;
+    --text-muted: #8492a6;
+
+    --sky: #0ea5e9;
+    --sky-deep: #0284c7;
+    --sky-soft: #e0f2fe;
+    --sky-border: #bae6fd;
+
+    --illumine: #d99b00;
+    --illumine-bg: #fffbeb;
+    --illumine-border: #fde68a;
+
+    --lantica: #7c3aed;
+    --lantica-bg: #f5f3ff;
+    --lantica-border: #ddd6fe;
+
+    --houkura: #ea580c;
+    --houkura-bg: #fff7ed;
+    --houkura-border: #fed7aa;
+
+    --alstroemeria: #db2777;
+    --alstroemeria-bg: #fdf2f8;
+    --alstroemeria-border: #fbcfe8;
+
+    --straylight: #dc2626;
+    --straylight-bg: #fef2f2;
+    --straylight-border: #fecaca;
+
+    --noctchill: #0284c7;
+    --noctchill-bg: #f0f9ff;
+    --noctchill-border: #bae6fd;
+
+    --shhis: #059669;
+    --shhis-bg: #ecfdf5;
+    --shhis-border: #a7f3d0;
+
+    --cometik: #334155;
+    --cometik-bg: #f1f5f9;
+    --cometik-border: #cbd5e1;
+
+    --success: #0d9488;
+    --success-bg: #f0fdfa;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 2px 8px rgba(15, 35, 66, 0.04);
+    --shadow-md: 0 10px 30px rgba(15, 35, 66, 0.08);
+    --shadow-lg: 0 20px 50px rgba(15, 35, 66, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #38bdf8 0%, #818cf8 25%, #f472b6 50%, #fbbf24 75%, #34d399 100%);
+    z-index: 100;
+  }
+
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-emblem {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #f472b6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: -0.04em;
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: clamp(18px, 3vw, 22px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .mode-btn.active {
+    background: var(--text);
+    color: #fff;
+  }
+
+  .rule-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .rule-trigger-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-sub);
+  }
+
+  .rule-trigger-btn.has-rules {
+    border-color: #7dd3fc;
+    background: #f0f9ff;
+    color: #0369a1;
+  }
+
+  .rule-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #0284c7;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-sm);
+    font-family: inherit;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  /* Active Rules Strip */
+  .active-rules-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: linear-gradient(90deg, #f0f9ff 0%, #eef2ff 100%);
+    border: 1px solid #bae6fd;
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  .active-rules-bar.show {
+    display: flex;
+  }
+
+  .active-rules-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .rule-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0369a1;
+    background: #ffffff;
+    border: 1px solid #bae6fd;
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+
+  .active-rules-edit {
+    border: none;
+    background: transparent;
+    color: #0284c7;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 4px 6px;
+    font-family: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Stats Strip */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 9px 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+  }
+
+  .stat-card.timer-warn {
+    border-color: #fcd34d;
+    background: #fffbeb;
+  }
+
+  .stat-card.timer-danger {
+    border-color: #fca5a5;
+    background: #fef2f2;
+    animation: pulseDanger 0.9s infinite;
+  }
+
+  @keyframes pulseDanger {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.16); }
+    50% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.08); }
+  }
+
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--text-sub);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stat-value {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .stat-value.accent { color: var(--sky-deep); }
+  .stat-value.warn { color: var(--warn); }
+  .stat-value.danger { color: var(--danger); }
+
+  /* Main Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.92fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-sub);
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+
+  .badge-pill.rank-ss { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+  .badge-pill.rank-s  { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .badge-pill.rank-a  { background: #f3e8ff; color: #6d28d9; border-color: #ddd6fe; }
+  .badge-pill.rank-b  { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .badge-pill.rank-c  { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+  .badge-pill.rank-d  { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .badge-pill.rank-e  { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+  .hint-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 36px;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--surface-sub);
+    border-color: var(--border-strong);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #2f3b52;
+    border-color: #2f3b52;
+  }
+
+  .btn-accent {
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    filter: brightness(1.06);
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+  }
+
+  .btn-danger-ghost {
+    color: var(--danger);
+    border-color: #fecaca;
+    background: #fff;
+  }
+
+  .btn-danger-ghost:hover:not(:disabled) {
+    background: var(--danger-bg);
+    border-color: #fca5a5;
+  }
+
+  .guide-note {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .limit-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+  }
+
+  .limit-pill.exhausted {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+  }
+
+  /* Hint Grid */
+  .hint-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .hint-card {
+    position: relative;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 11px 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    font-family: inherit;
+    min-height: 66px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .hint-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .hint-card:hover:not(.revealed):not(.locked):not(:disabled) {
+    background: #fff;
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+  }
+
+  .hint-card.revealed {
+    background: #fff;
+    border-color: var(--border-strong);
+    cursor: default;
+    animation: revealPop 0.22s ease;
+  }
+
+  .hint-card.locked {
+    background: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  .hint-card.no-manual:not(.revealed):not(.locked) {
+    cursor: default;
+  }
+
+  .hint-card.no-manual:not(.revealed):not(.locked):hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border);
+    background: var(--surface-sub);
+  }
+
+  @keyframes revealPop {
+    0% { transform: scale(0.985); background: #f0f9ff; }
+    100% { transform: scale(1); background: #ffffff; }
+  }
+
+  .hint-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .hint-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+    letter-spacing: 0.02em;
+  }
+
+  .hint-status {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .hint-card.revealed .hint-status {
+    color: #0284c7;
+  }
+
+  .hint-card.locked .hint-status {
+    color: #94a3b8;
+  }
+
+  .hint-value {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .hint-masked {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Unit pill colors */
+  .unit-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    max-width: 100%;
+  }
+
+  .unit-pill.illumine     { color: var(--illumine);     background: var(--illumine-bg);     border-color: var(--illumine-border); }
+  .unit-pill.lantica      { color: var(--lantica);      background: var(--lantica-bg);      border-color: var(--lantica-border); }
+  .unit-pill.houkura      { color: var(--houkura);      background: var(--houkura-bg);      border-color: var(--houkura-border); }
+  .unit-pill.alstroemeria { color: var(--alstroemeria); background: var(--alstroemeria-bg); border-color: var(--alstroemeria-border); }
+  .unit-pill.straylight   { color: var(--straylight);   background: var(--straylight-bg);   border-color: var(--straylight-border); }
+  .unit-pill.noctchill    { color: var(--noctchill);    background: var(--noctchill-bg);    border-color: var(--noctchill-border); }
+  .unit-pill.shhis        { color: var(--shhis);        background: var(--shhis-bg);        border-color: var(--shhis-border); }
+  .unit-pill.cometik      { color: var(--cometik);      background: var(--cometik-bg);      border-color: var(--cometik-border); }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot.illumine     { background: var(--illumine); }
+  .dot.lantica      { background: var(--lantica); }
+  .dot.houkura      { background: var(--houkura); }
+  .dot.alstroemeria { background: var(--alstroemeria); }
+  .dot.straylight   { background: var(--straylight); }
+  .dot.noctchill    { background: var(--noctchill); }
+  .dot.shhis        { background: var(--shhis); }
+  .dot.cometik      { background: var(--cometik); }
+
+  /* Right Answer Panel */
+  .answer-panel {
+    position: sticky;
+    top: 16px;
+  }
+
+  .feedback-box {
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .feedback-box.show { display: flex; }
+  .feedback-box.error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid #fecaca;
+  }
+  .feedback-box.success {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid #99f6e4;
+  }
+  .feedback-box.info {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid #fde68a;
+  }
+
+  .search-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .search-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+    border-radius: var(--radius-md);
+    padding: 10px 38px 10px 13px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+    transition: all 0.15s ease;
+  }
+
+  .search-input:focus {
+    background: #fff;
+    border-color: var(--sky-deep);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: #e2e8f0;
+    color: var(--text-sub);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  .search-clear.show { display: inline-flex; }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .filter-tab {
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .filter-tab.active[data-filter="ALL"]          { background: var(--text); color: #fff; border-color: var(--text); }
+  .filter-tab.active[data-filter="illumine"]     { background: var(--illumine); color: #fff; border-color: var(--illumine); }
+  .filter-tab.active[data-filter="lantica"]      { background: var(--lantica); color: #fff; border-color: var(--lantica); }
+  .filter-tab.active[data-filter="houkura"]      { background: var(--houkura); color: #fff; border-color: var(--houkura); }
+  .filter-tab.active[data-filter="alstroemeria"] { background: var(--alstroemeria); color: #fff; border-color: var(--alstroemeria); }
+  .filter-tab.active[data-filter="straylight"]   { background: var(--straylight); color: #fff; border-color: var(--straylight); }
+  .filter-tab.active[data-filter="noctchill"]    { background: var(--noctchill); color: #fff; border-color: var(--noctchill); }
+  .filter-tab.active[data-filter="shhis"]        { background: var(--shhis); color: #fff; border-color: var(--shhis); }
+  .filter-tab.active[data-filter="cometik"]      { background: var(--cometik); color: #fff; border-color: var(--cometik); }
+
+  .idol-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 2px 2px 6px;
+    margin-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .idol-list::-webkit-scrollbar { width: 6px; }
+  .idol-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+  .idol-option {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: var(--radius-sm);
+    padding: 8px 9px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.13s ease;
+    min-height: 44px;
+  }
+
+  .idol-option:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--surface-sub);
+  }
+
+  .idol-option.selected {
+    border-color: var(--sky-deep);
+    background: #f0f9ff;
+    box-shadow: 0 0 0 1.5px var(--sky-deep);
+  }
+
+  .idol-option.tried-wrong {
+    opacity: 0.42;
+    text-decoration: line-through;
+    background: #f1f5f9;
+    cursor: not-allowed;
+  }
+
+  .idol-option-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .idol-option-kana {
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .idol-option-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .empty-list {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 24px 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .submit-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .submit-row .btn-accent {
+    flex: 1;
+    padding: 11px 14px;
+    font-size: 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .submit-row .btn-danger-ghost {
+    padding: 11px 12px;
+    border-radius: var(--radius-md);
+    white-space: nowrap;
+  }
+
+  .wrong-history {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .wrong-chip {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--danger);
+    background: var(--danger-bg);
+    border: 1px solid #fecaca;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* Result Card */
+  .result-box {
+    display: none;
+    margin-top: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    animation: fadeUp 0.22s ease;
+  }
+
+  .result-box.show { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .result-idol-name {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .result-kana {
+    font-size: 12px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  .result-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin: 10px 0 12px;
+    font-size: 12.5px;
+  }
+
+  .result-profile-item.wide { grid-column: 1 / -1; }
+  .result-profile-key {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+  .result-profile-val {
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .result-actions .btn {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+  }
+
+  /* Challenge progress bar */
+  .challenge-bar {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .challenge-bar.show { display: flex; }
+
+  .challenge-steps {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .step-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-sub);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-dot.current { border-color: var(--sky-deep); color: var(--sky-deep); background: #f0f9ff; }
+  .step-dot.win { border-color: var(--success); background: var(--success); color: #fff; }
+  .step-dot.lose { border-color: var(--danger); background: var(--danger); color: #fff; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 200;
+  }
+
+  .modal-backdrop.show { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.2s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 900;
+  }
+
+  .modal p, .modal li {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
+  .modal ul {
+    padding-left: 18px;
+    margin: 8px 0 14px;
+  }
+
+  .modal-close-x {
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-sub);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* Rules Modal */
+  .rule-section {
+    margin-bottom: 14px;
+  }
+
+  .rule-section-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--text-sub);
+    margin-bottom: 7px;
+    display: block;
+    letter-spacing: 0.02em;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .preset-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+
+  .preset-btn:hover {
+    border-color: #7dd3fc;
+    background: #f0f9ff;
+  }
+
+  .preset-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    display: block;
+  }
+
+  .preset-desc {
+    font-size: 10.5px;
+    color: var(--text-sub);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .toggle-card {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 10px 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+
+  .toggle-card.active {
+    border-color: #0284c7;
+    background: #f0f9ff;
+  }
+
+  .toggle-card.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .toggle-info {
+    min-width: 0;
+  }
+
+  .toggle-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    display: block;
+  }
+
+  .toggle-desc {
+    font-size: 10.5px;
+    color: var(--text-sub);
+    display: block;
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+
+  .switch-pill {
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+    margin-top: 2px;
+  }
+
+  .switch-pill::after {
+    content: "";
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    transition: transform 0.15s ease;
+  }
+
+  .toggle-card.active .switch-pill {
+    background: #0284c7;
+  }
+
+  .toggle-card.active .switch-pill::after {
+    transform: translateX(14px);
+  }
+
+  .seg-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .seg-btn {
+    flex: 1 1 auto;
+    min-width: 72px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 8px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.14s ease;
+    text-align: center;
+  }
+
+  .seg-btn.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .pool-preview {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .pool-preview strong {
+    color: var(--text);
+    font-size: 13.5px;
+  }
+
+  .modal-footer-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .modal-footer-btns .btn {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+  }
+
+  /* Challenge Summary */
+  .summary-score {
+    text-align: center;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin: 10px 0 14px;
+  }
+
+  .summary-score-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--sky-deep);
+    line-height: 1.1;
+  }
+
+  .summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+
+  /* Mobile Floating Submit Bar */
+  .mobile-action-bar {
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  /* Mobile Optimizations */
+  @media (max-width: 860px) {
+    .app {
+      padding: 14px 12px 100px;
+    }
+
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .answer-panel {
+      position: static;
+    }
+
+    .stats-bar {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      padding: 8px 11px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+    }
+
+    .panel {
+      padding: 14px;
+      border-radius: 15px;
+    }
+
+    .hint-grid {
+      gap: 7px;
+    }
+
+    .hint-card {
+      padding: 9px 10px;
+      min-height: 60px;
+    }
+
+    .hint-value {
+      font-size: 13.5px;
+    }
+
+    .idol-list {
+      max-height: 290px;
+    }
+
+    .submit-row {
+      display: none;
+    }
+
+    .mobile-action-bar {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      gap: 8px;
+      align-items: center;
+      box-shadow: 0 -6px 20px rgba(15, 35, 66, 0.08);
+    }
+
+    .mobile-selected-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mobile-selected-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .mobile-selected-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .mobile-action-bar .btn-accent {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+
+    .mobile-action-bar .btn-danger-ghost {
+      padding: 10px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .header {
+      gap: 10px;
+    }
+
+    .header-controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      font-size: 13px;
+    }
+
+    .preset-grid,
+    .toggle-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hint-actions {
+      width: 100%;
+    }
+
+    .hint-actions .btn {
+      flex: 1;
+      font-size: 12px;
+      padding: 7px 8px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">283</div>
+      <div>
+        <h1 class="brand-title">シャニマス アイドルあてゲーム</h1>
+        <p class="brand-sub">283プロ所属 全28名プロフィールクイズ</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="mode-switch" role="tablist" aria-label="ゲームモード">
+        <button class="mode-btn active" id="modeFreeBtn" type="button">フリー</button>
+        <button class="mode-btn" id="modeChallengeBtn" type="button">5問チャレンジ</button>
+      </div>
+      <button class="rule-trigger-btn" id="rulesBtn" type="button">
+        <span>縛り設定</span>
+        <span class="rule-count-badge" id="ruleCountBadge" style="display:none;">0</span>
+      </button>
+      <button class="icon-btn" id="helpBtn" type="button" title="遊び方" aria-label="遊び方">?</button>
+    </div>
+  </header>
+
+  <div class="active-rules-bar" id="activeRulesBar">
+    <div class="active-rules-chips" id="activeRulesChips"></div>
+    <button class="active-rules-edit" id="editRulesInlineBtn" type="button">変更</button>
+  </div>
+
+  <div class="challenge-bar" id="challengeBar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <strong style="font-size:13.5px;" id="challengeTitle">5問チャレンジ</strong>
+      <div class="challenge-steps" id="challengeSteps"></div>
+    </div>
+    <div style="font-size:13px;font-weight:800;color:var(--sky-deep);">
+      合計スコア: <span id="challengeScore">0</span> pt
+    </div>
+  </div>
+
+  <section class="stats-bar" aria-label="ステータス">
+    <div class="stat-card" id="timerCard">
+      <span class="stat-label" id="timerLabel">開示ヒント</span>
+      <span class="stat-value accent" id="statRevealed">1 / 11</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">連勝</span>
+      <span class="stat-value" id="statStreak">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">通算正解</span>
+      <span class="stat-value" id="statWins">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">ベスト連勝</span>
+      <span class="stat-value" id="statBest">0</span>
+    </div>
+  </section>
+
+  <main class="layout">
+    <!-- Left: Hint Board -->
+    <section class="panel" aria-label="ヒントボード">
+      <div class="panel-head">
+        <div class="panel-title">
+          プロフィールヒント
+          <span class="badge-pill rank-ss" id="expectedRankBadge">予想ランク SS</span>
+        </div>
+        <div class="hint-actions">
+          <button class="btn" id="revealRandomBtn" type="button">ランダムに1つ開く</button>
+          <button class="btn" id="revealAllBtn" type="button">全部開く</button>
+        </div>
+      </div>
+
+      <div class="guide-note">
+        <span id="guideNoteText">気になる項目をタップして開示できます。少ないヒントで当てるほど高評価！</span>
+        <span class="limit-pill" id="hintLimitPill" style="display:none;"></span>
+      </div>
+
+      <div class="hint-grid" id="hintGrid"></div>
+
+      <!-- Result Card -->
+      <div class="result-box" id="resultBox">
+        <div class="result-header">
+          <div>
+            <div class="result-kana" id="resultKana"></div>
+            <h2 class="result-idol-name" id="resultName"></h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="unit-pill" id="resultUnitPill"></span>
+            <span class="badge-pill" id="resultRankPill"></span>
+          </div>
+        </div>
+        <div class="result-profile-grid" id="resultProfileGrid"></div>
+        <div class="result-actions">
+          <button class="btn btn-accent" id="nextRoundBtn" type="button">次の問題へ</button>
+          <button class="btn" id="shareBtn" type="button">結果をコピー</button>
+          <button class="btn" id="tweetBtn" type="button">Xでシェア</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Answer Panel -->
+    <section class="panel answer-panel" aria-label="解答パネル">
+      <div class="panel-head">
+        <div class="panel-title">アイドルを解答</div>
+        <span class="badge-pill" id="candidateCount">28名表示</span>
+      </div>
+
+      <div class="feedback-box" id="feedbackBox" role="status" aria-live="polite"></div>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="名前・よみがな・ユニットで検索（例：まの、ノクチル）"
+          autocomplete="off"
+        >
+        <button class="search-clear" id="searchClearBtn" type="button" aria-label="検索クリア">×</button>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="ユニット絞り込み"></div>
+
+      <div class="idol-list" id="idolList" role="listbox" aria-label="アイドル候補一覧"></div>
+
+      <div class="submit-row">
+        <button class="btn btn-accent" id="submitBtn" type="button" disabled>このアイドルで解答</button>
+        <button class="btn btn-danger-ghost" id="giveUpBtn" type="button">ギブアップ</button>
+      </div>
+
+      <div class="wrong-history" id="wrongHistory"></div>
+    </section>
+  </main>
+
+  <footer>
+    ※『アイドルマスター シャイニーカラーズ』非公式ファンメイドクイズ｜283プロダクション全28名収録
+  </footer>
+</div>
+
+<!-- Mobile Sticky Bottom Action Bar -->
+<div class="mobile-action-bar" id="mobileActionBar">
+  <div class="mobile-selected-info">
+    <span class="mobile-selected-label" id="mobileBarLabel">選択中のアイドル</span>
+    <span class="mobile-selected-name" id="mobileSelectedName">未選択（一覧からタップ）</span>
+  </div>
+  <button class="btn btn-danger-ghost" id="mobileGiveUpBtn" type="button">降参</button>
+  <button class="btn btn-accent" id="mobileSubmitBtn" type="button" disabled>解答する</button>
+</div>
+
+<!-- Rules Modal -->
+<div class="modal-backdrop" id="rulesModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-header">
+      <h2 id="rulesModalTitle">縛りプレイ設定</h2>
+      <button class="modal-close-x" id="closeRulesX" type="button" aria-label="閉じる">×</button>
+    </div>
+
+    <div class="rule-section">
+      <span class="rule-section-label">プリセット</span>
+      <div class="preset-grid">
+        <button class="preset-btn" type="button" data-preset="normal">
+          <span class="preset-title">通常（縛りなし）</span>
+          <span class="preset-desc">基本ルールで気軽にプレイ</span>
+        </button>
+        <button class="preset-btn" type="button" data-preset="pro">
+          <span class="preset-title">ガチP仕様</span>
+          <span class="preset-desc">一発勝負 ＋ CV封印 ＋ 30秒</span>
+        </button>
+        <button class="preset-btn" type="button" data-preset="numeric">
+          <span class="preset-title">データオタク</span>
+          <span class="preset-desc">数値データのみ ＋ ランダム開示</span>
+        </button>
+        <button class="preset-btn" type="button" data-preset="hell">
+          <span class="preset-title">地獄の283P</span>
+          <span class="preset-desc">一発勝負＋数値のみ＋ランダム＋最大3個＋30秒</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="rule-section">
+      <span class="rule-section-label">特殊ルール</span>
+      <div class="toggle-grid">
+        <div class="toggle-card" id="toggleOneShot" role="switch" aria-checked="false" tabindex="0">
+          <div class="toggle-info">
+            <span class="toggle-title">一発勝負（ノーミス）</span>
+            <span class="toggle-desc">1回でも間違えたら即終了（ランクE）</span>
+          </div>
+          <span class="switch-pill"></span>
+        </div>
+
+        <div class="toggle-card" id="toggleNumericOnly" role="switch" aria-checked="false" tabindex="0">
+          <div class="toggle-info">
+            <span class="toggle-title">数値データのみ</span>
+            <span class="toggle-desc">ユニット・出身地・CVを封印</span>
+          </div>
+          <span class="switch-pill"></span>
+        </div>
+
+        <div class="toggle-card" id="toggleNoCV" role="switch" aria-checked="false" tabindex="0">
+          <div class="toggle-info">
+            <span class="toggle-title">CV封印</span>
+            <span class="toggle-desc">声優名のヒントだけをロック</span>
+          </div>
+          <span class="switch-pill"></span>
+        </div>
+
+        <div class="toggle-card" id="toggleRandomOnly" role="switch" aria-checked="false" tabindex="0">
+          <div class="toggle-info">
+            <span class="toggle-title">ランダム開示</span>
+            <span class="toggle-desc">カード選択不可・最初の1枚もランダム</span>
+          </div>
+          <span class="switch-pill"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-section">
+      <span class="rule-section-label">ヒント開示数の上限</span>
+      <div class="seg-group" id="segMaxHints">
+        <button class="seg-btn" type="button" data-val="0">上限なし</button>
+        <button class="seg-btn" type="button" data-val="3">最大3個</button>
+        <button class="seg-btn" type="button" data-val="5">最大5個</button>
+      </div>
+    </div>
+
+    <div class="rule-section">
+      <span class="rule-section-label">1問あたりの制限時間</span>
+      <div class="seg-group" id="segTimeLimit">
+        <button class="seg-btn" type="button" data-val="0">制限なし</button>
+        <button class="seg-btn" type="button" data-val="30">30秒</button>
+        <button class="seg-btn" type="button" data-val="60">60秒</button>
+      </div>
+    </div>
+
+    <div class="rule-section">
+      <span class="rule-section-label">出題対象：ユニット限定</span>
+      <div class="seg-group" id="segUnitPool">
+        <button class="seg-btn" type="button" data-val="ALL">すべて</button>
+        <button class="seg-btn" type="button" data-val="illumine">イルミネ</button>
+        <button class="seg-btn" type="button" data-val="lantica">アンティーカ</button>
+        <button class="seg-btn" type="button" data-val="houkura">放クラ</button>
+        <button class="seg-btn" type="button" data-val="alstroemeria">アルスト</button>
+        <button class="seg-btn" type="button" data-val="straylight">ストレイ</button>
+        <button class="seg-btn" type="button" data-val="noctchill">ノクチル</button>
+        <button class="seg-btn" type="button" data-val="shhis">シーズ</button>
+        <button class="seg-btn" type="button" data-val="cometik">コメティック</button>
+      </div>
+    </div>
+
+    <div class="rule-section">
+      <span class="rule-section-label">出題対象：追加時期限定</span>
+      <div class="seg-group" id="segEraPool">
+        <button class="seg-btn" type="button" data-val="ALL">全員 (28名)</button>
+        <button class="seg-btn" type="button" data-val="initial">初期4ユニット (16名)</button>
+        <button class="seg-btn" type="button" data-val="added">追加4ユニット (12名)</button>
+      </div>
+    </div>
+
+    <div class="pool-preview">
+      <span>現在の出題対象アイドル</span>
+      <strong id="poolPreviewCount">28名</strong>
+    </div>
+
+    <div class="modal-footer-btns">
+      <button class="btn" id="resetRulesBtn" type="button">リセット</button>
+      <button class="btn btn-accent" id="applyRulesBtn" type="button">このルールで始める</button>
+    </div>
+  </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal-backdrop" id="helpModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-header">
+      <h2 id="helpTitle">遊び方 &amp; ランク基準</h2>
+      <button class="modal-close-x" id="closeHelpX" type="button" aria-label="閉じる">×</button>
+    </div>
+    <p>隠された283プロ所属アイドル（全28名）を、プロフィール情報から推理して当てるクイズゲームです。</p>
+    <ul>
+      <li><strong>ヒントを開く：</strong>伏せられている項目をタップすると中身が開示されます（全11項目）。</li>
+      <li><strong>ランク評価：</strong>開示ヒント数に応じて <strong>SS（1〜2個） / S（3〜4個） / A（5〜6個） / B（7〜8個） / C（9〜10個） / D（11個）</strong> が決まります。</li>
+      <li><strong>縛りプレイ：</strong>ヘッダーの「縛り設定」から、一発勝負・数値データのみ・CV封印・ランダム開示・制限時間・ユニット限定などを自由に組み合わせられます。</li>
+      <li><strong>5問チャレンジ：</strong>連続5問（対象アイドルが5名未満の場合は対象全員分）の合計スコアを競うモードです。</li>
+    </ul>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+      <button class="btn" id="resetStatsBtn" type="button">通算記録をリセット</button>
+      <button class="btn btn-primary" id="closeHelpBtn" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- Challenge Summary Modal -->
+<div class="modal-backdrop" id="summaryModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="modal-header">
+      <h2 id="summaryTitle">チャレンジ 結果発表</h2>
+      <button class="modal-close-x" id="closeSummaryX" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="summary-score">
+      <div style="font-size:12px;color:var(--text-sub);font-weight:700;" id="summaryScoreSub">合計スコア</div>
+      <div class="summary-score-num"><span id="summaryTotalScore">0</span> pt</div>
+      <div style="font-size:13px;font-weight:700;margin-top:4px;" id="summaryDetail"></div>
+      <div style="font-size:11.5px;color:var(--sky-deep);font-weight:700;margin-top:4px;" id="summaryRulesText"></div>
+    </div>
+    <div class="summary-list" id="summaryList"></div>
+    <div class="result-actions">
+      <button class="btn btn-accent" id="retryChallengeBtn" type="button">もう一度挑戦</button>
+      <button class="btn" id="shareChallengeBtn" type="button">結果をコピー</button>
+      <button class="btn" id="tweetChallengeBtn" type="button">Xでシェア</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const UNITS = [{"id": "illumine", "name": "イルミネーションスターズ", "short": "イルミネ", "era": "initial", "color": "#d99b00", "bg": "#fffbeb", "border": "#fde68a"}, {"id": "lantica", "name": "アンティーカ", "short": "アンティーカ", "era": "initial", "color": "#7c3aed", "bg": "#f5f3ff", "border": "#ddd6fe"}, {"id": "houkura", "name": "放課後クライマックスガールズ", "short": "放クラ", "era": "initial", "color": "#ea580c", "bg": "#fff7ed", "border": "#fed7aa"}, {"id": "alstroemeria", "name": "アルストロメリア", "short": "アルスト", "era": "initial", "color": "#db2777", "bg": "#fdf2f8", "border": "#fbcfe8"}, {"id": "straylight", "name": "ストレイライト", "short": "ストレイ", "era": "added", "color": "#dc2626", "bg": "#fef2f2", "border": "#fecaca"}, {"id": "noctchill", "name": "ノクチル", "short": "ノクチル", "era": "added", "color": "#0284c7", "bg": "#f0f9ff", "border": "#bae6fd"}, {"id": "shhis", "name": "シーズ", "short": "シーズ", "era": "added", "color": "#059669", "bg": "#ecfdf5", "border": "#a7f3d0"}, {"id": "cometik", "name": "コメティック", "short": "コメティック", "era": "added", "color": "#334155", "bg": "#f1f5f9", "border": "#cbd5e1"}];
+const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
+const IDOLS = [{"name": "櫻木真乃", "kana": "さくらぎまの", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "16歳", "birthday": "4月25日", "zodiac": "牡牛座", "height": "155cm", "weight": "48kg", "bwh": "B86 / W58 / H88", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "関根瞳"}, {"name": "風野灯織", "kana": "かざのひおり", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "15歳", "birthday": "3月4日", "zodiac": "魚座", "height": "154cm", "weight": "43kg", "bwh": "B75 / W55 / H78", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "近藤玲奈"}, {"name": "八宮めぐる", "kana": "はちみやめぐる", "unitId": "illumine", "unit": "イルミネーションスターズ", "unitShort": "イルミネ", "era": "initial", "age": "16歳", "birthday": "7月22日", "zodiac": "蟹座", "height": "157cm", "weight": "46kg", "bwh": "B90 / W59 / H89", "blood": "O型", "hand": "右利き", "origin": "マサチューセッツ", "cv": "峯田茉優"}, {"name": "月岡恋鐘", "kana": "つきおかこがね", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "19歳", "birthday": "2月25日", "zodiac": "魚座", "height": "165cm", "weight": "58kg", "bwh": "B93 / W60 / H91", "blood": "B型", "hand": "左利き", "origin": "長崎県", "cv": "礒部花凜"}, {"name": "田中摩美々", "kana": "たなかまみみ", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "18歳", "birthday": "5月24日", "zodiac": "双子座", "height": "161cm", "weight": "49kg", "bwh": "B81 / W56 / H83", "blood": "B型", "hand": "右利き", "origin": "神奈川県", "cv": "菅沼千紗"}, {"name": "白瀬咲耶", "kana": "しらせさくや", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "18歳", "birthday": "6月27日", "zodiac": "蟹座", "height": "175cm", "weight": "60kg", "bwh": "B91 / W58 / H87", "blood": "A型", "hand": "右利き", "origin": "高知県", "cv": "八巻アンナ"}, {"name": "三峰結華", "kana": "みつみねゆいか", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "19歳", "birthday": "1月16日", "zodiac": "山羊座", "height": "158cm", "weight": "44kg", "bwh": "B73 / W52 / H81", "blood": "O型", "hand": "右利き", "origin": "福島県", "cv": "希水しお（初代：成海瑠奈）"}, {"name": "幽谷霧子", "kana": "ゆうこくきりこ", "unitId": "lantica", "unit": "アンティーカ", "unitShort": "アンティーカ", "era": "initial", "age": "17歳", "birthday": "9月23日", "zodiac": "天秤座", "height": "160cm", "weight": "51kg", "bwh": "B79 / W55 / H81", "blood": "AB型", "hand": "左利き", "origin": "青森県", "cv": "結名美月"}, {"name": "小宮果穂", "kana": "こみやかほ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "12歳", "birthday": "7月29日", "zodiac": "獅子座", "height": "163cm", "weight": "45kg", "bwh": "B80 / W57 / H83", "blood": "A型", "hand": "右利き", "origin": "東京都", "cv": "河野ひより"}, {"name": "園田智代子", "kana": "そのだちよこ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "17歳", "birthday": "2月24日", "zodiac": "魚座", "height": "149cm", "weight": "46kg", "bwh": "B85 / W56 / H82", "blood": "A型", "hand": "右利き", "origin": "千葉県", "cv": "白石晴香"}, {"name": "西城樹里", "kana": "さいじょうじゅり", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "17歳", "birthday": "11月26日", "zodiac": "射手座", "height": "160cm", "weight": "48kg", "bwh": "B75 / W58 / H78", "blood": "O型", "hand": "右利き", "origin": "神奈川県", "cv": "永井真里子"}, {"name": "杜野凛世", "kana": "もりのりんぜ", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "16歳", "birthday": "10月19日", "zodiac": "天秤座", "height": "155cm", "weight": "44kg", "bwh": "B70 / W54 / H78", "blood": "B型", "hand": "左利き", "origin": "鳥取県", "cv": "丸岡和佳奈"}, {"name": "有栖川夏葉", "kana": "ありすがわなつは", "unitId": "houkura", "unit": "放課後クライマックスガールズ", "unitShort": "放クラ", "era": "initial", "age": "20歳", "birthday": "8月16日", "zodiac": "獅子座", "height": "168cm", "weight": "49kg", "bwh": "B85 / W58 / H84", "blood": "B型", "hand": "右利き", "origin": "愛知県", "cv": "涼本あきほ"}, {"name": "大崎甘奈", "kana": "おおさきあまな", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "17歳", "birthday": "12月25日", "zodiac": "山羊座", "height": "159cm", "weight": "43kg", "bwh": "B80 / W56 / H80", "blood": "A型", "hand": "右利き", "origin": "富山県", "cv": "黒木ほの香"}, {"name": "大崎甜花", "kana": "おおさきてんか", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "17歳", "birthday": "12月25日", "zodiac": "山羊座", "height": "159cm", "weight": "44kg", "bwh": "B81 / W58 / H83", "blood": "A型", "hand": "右利き", "origin": "富山県", "cv": "前川涼子"}, {"name": "桑山千雪", "kana": "くわやまちゆき", "unitId": "alstroemeria", "unit": "アルストロメリア", "unitShort": "アルスト", "era": "initial", "age": "23歳", "birthday": "4月18日", "zodiac": "牡羊座", "height": "163cm", "weight": "47kg", "bwh": "B89 / W58 / H92", "blood": "A型", "hand": "右利き", "origin": "山口県", "cv": "芝崎典子"}, {"name": "芹沢あさひ", "kana": "せりざわあさひ", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "14歳", "birthday": "1月4日", "zodiac": "山羊座", "height": "153cm", "weight": "47kg", "bwh": "B78 / W58 / H77", "blood": "AB型", "hand": "両利き", "origin": "東京都", "cv": "田中有紀"}, {"name": "黛冬優子", "kana": "まゆずみふゆこ", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "19歳", "birthday": "12月4日", "zodiac": "射手座", "height": "163cm", "weight": "55kg", "bwh": "B78 / W59 / H81", "blood": "A型", "hand": "右利き", "origin": "茨城県", "cv": "幸村恵理"}, {"name": "和泉愛依", "kana": "いずみめい", "unitId": "straylight", "unit": "ストレイライト", "unitShort": "ストレイ", "era": "added", "age": "18歳", "birthday": "8月2日", "zodiac": "獅子座", "height": "162cm", "weight": "51kg", "bwh": "B90 / W58 / H88", "blood": "O型", "hand": "右利き", "origin": "埼玉県", "cv": "北原沙弥香"}, {"name": "浅倉透", "kana": "あさくらとおる", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "17歳", "birthday": "5月4日", "zodiac": "牡牛座", "height": "160cm", "weight": "50kg", "bwh": "B82 / W57 / H78", "blood": "B型", "hand": "右利き", "origin": "東京都", "cv": "和久井優"}, {"name": "樋口円香", "kana": "ひぐちまどか", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "17歳", "birthday": "10月27日", "zodiac": "蠍座", "height": "159cm", "weight": "47kg", "bwh": "B79 / W55 / H79", "blood": "B型", "hand": "右利き", "origin": "東京都", "cv": "土屋李央"}, {"name": "福丸小糸", "kana": "ふくまるこいと", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "16歳", "birthday": "11月11日", "zodiac": "蠍座", "height": "148cm", "weight": "42kg", "bwh": "B71 / W54 / H73", "blood": "O型", "hand": "右利き", "origin": "東京都", "cv": "田嶌紗蘭"}, {"name": "市川雛菜", "kana": "いちかわひなな", "unitId": "noctchill", "unit": "ノクチル", "unitShort": "ノクチル", "era": "added", "age": "15歳", "birthday": "3月17日", "zodiac": "魚座", "height": "165cm", "weight": "56kg", "bwh": "B87 / W60 / H86", "blood": "A型", "hand": "左利き", "origin": "神奈川県", "cv": "岡咲美保"}, {"name": "七草にちか", "kana": "ななくさにちか", "unitId": "shhis", "unit": "シーズ", "unitShort": "シーズ", "era": "added", "age": "16歳", "birthday": "7月26日", "zodiac": "獅子座", "height": "158cm", "weight": "48kg", "bwh": "B82 / W55 / H84", "blood": "O型", "hand": "右利き", "origin": "埼玉県", "cv": "紫月杏朱彩"}, {"name": "緋田美琴", "kana": "あけたみこと", "unitId": "shhis", "unit": "シーズ", "unitShort": "シーズ", "era": "added", "age": "24歳", "birthday": "9月8日", "zodiac": "乙女座", "height": "170cm", "weight": "54kg", "bwh": "B85 / W57 / H85", "blood": "B型", "hand": "右利き", "origin": "北海道", "cv": "山根綺"}, {"name": "斑鳩ルカ", "kana": "いかるがるか", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "20歳", "birthday": "1月31日", "zodiac": "水瓶座", "height": "161cm", "weight": "44kg", "bwh": "B76 / W54 / H78", "blood": "A型", "hand": "左利き", "origin": "神奈川県", "cv": "川口莉奈"}, {"name": "鈴木羽那", "kana": "すずきはな", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "18歳", "birthday": "10月2日", "zodiac": "天秤座", "height": "158cm", "weight": "49kg", "bwh": "B84 / W58 / H82", "blood": "O型", "hand": "右利き", "origin": "岡山県", "cv": "三川華月"}, {"name": "郁田はるき", "kana": "いくたはるき", "unitId": "cometik", "unit": "コメティック", "unitShort": "コメティック", "era": "added", "age": "17歳", "birthday": "4月5日", "zodiac": "牡羊座", "height": "156cm", "weight": "47kg", "bwh": "B82 / W57 / H83", "blood": "AB型", "hand": "右利き", "origin": "長野県", "cv": "小澤麗那"}];
+
+const HINT_FIELDS = [
+  { key: "unit",     label: "ユニット",       wide: true,  numeric: false },
+  { key: "blood",    label: "血液型",         wide: false, numeric: true },
+  { key: "hand",     label: "利き手",         wide: false, numeric: true },
+  { key: "zodiac",   label: "星座",           wide: false, numeric: true },
+  { key: "age",      label: "年齢",           wide: false, numeric: true },
+  { key: "height",   label: "身長",           wide: false, numeric: true },
+  { key: "weight",   label: "体重",           wide: false, numeric: true },
+  { key: "bwh",      label: "スリーサイズ",   wide: false, numeric: true },
+  { key: "birthday", label: "誕生日",         wide: false, numeric: true },
+  { key: "origin",   label: "出身地",         wide: false, numeric: false },
+  { key: "cv",       label: "CV（担当声優）", wide: true,  numeric: false },
+];
+
+const DEFAULT_RULES = {
+  oneShot: false,
+  numericOnly: false,
+  noCV: false,
+  randomOnly: false,
+  maxHints: 0,
+  timeLimit: 0,
+  unitPool: "ALL",
+  eraPool: "ALL"
+};
+
+const PRESETS = {
+  normal: { ...DEFAULT_RULES },
+  pro: { ...DEFAULT_RULES, oneShot: true, noCV: true, timeLimit: 30 },
+  numeric: { ...DEFAULT_RULES, numericOnly: true, randomOnly: true },
+  hell: { ...DEFAULT_RULES, oneShot: true, numericOnly: true, randomOnly: true, maxHints: 3, timeLimit: 30 }
+};
+
+const STORAGE_STATS_KEY = "sc_idol_quiz_stats_v1";
+const STORAGE_RULES_KEY = "sc_idol_quiz_rules_v1";
+
+function loadStats() {
+  try {
+    const raw = localStorage.getItem(STORAGE_STATS_KEY);
+    if (!raw) return { wins: 0, streak: 0, best: 0 };
+    const parsed = JSON.parse(raw);
+    return {
+      wins: Number(parsed.wins) || 0,
+      streak: Number(parsed.streak) || 0,
+      best: Number(parsed.best) || 0,
+    };
+  } catch {
+    return { wins: 0, streak: 0, best: 0 };
+  }
+}
+
+function saveStats(s) {
+  try { localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(s)); } catch {}
+}
+
+function loadRules() {
+  try {
+    const raw = localStorage.getItem(STORAGE_RULES_KEY);
+    if (!raw) return { ...DEFAULT_RULES };
+    return { ...DEFAULT_RULES, ...JSON.parse(raw) };
+  } catch {
+    return { ...DEFAULT_RULES };
+  }
+}
+
+function saveRules(r) {
+  try { localStorage.setItem(STORAGE_RULES_KEY, JSON.stringify(r)); } catch {}
+}
+
+function getPool(r) {
+  return IDOLS.filter(idol => {
+    if (r.unitPool !== "ALL" && idol.unitId !== r.unitPool) return false;
+    if (r.eraPool !== "ALL" && idol.era !== r.eraPool) return false;
+    return true;
+  });
+}
+
+function isFieldLocked(field, r) {
+  if (r.numericOnly && !field.numeric) return true;
+  if (r.noCV && field.key === "cv") return true;
+  return false;
+}
+
+function getAllowedFields(r) {
+  return HINT_FIELDS.filter(f => !isFieldLocked(f, r));
+}
+
+function getEffectiveHintLimit(r) {
+  const allowed = getAllowedFields(r).length;
+  if (r.maxHints > 0) return Math.min(r.maxHints, allowed);
+  return allowed;
+}
+
+function getActiveRuleLabels(r) {
+  const labels = [];
+  if (r.oneShot) labels.push("一発勝負");
+  if (r.numericOnly) labels.push("数値のみ");
+  else if (r.noCV) labels.push("CV封印");
+  if (r.randomOnly) labels.push("ランダム開示");
+  if (r.maxHints > 0) labels.push(`最大${r.maxHints}ヒント`);
+  if (r.timeLimit > 0) labels.push(`${r.timeLimit}秒制限`);
+  if (r.unitPool !== "ALL") labels.push(`${UNIT_MAP[r.unitPool]?.short || r.unitPool}限定`);
+  if (r.eraPool === "initial") labels.push("初期4ユニット");
+  if (r.eraPool === "added") labels.push("追加4ユニット");
+  return labels;
+}
+
+let stats = loadStats();
+let rules = loadRules();
+let draftRules = { ...rules };
+
+let mode = "free";
+let currentIdol = null;
+let revealedKeys = new Set();
+let wrongGuesses = new Set();
+let selectedIdolName = null;
+let activeFilter = "ALL";
+let roundEnded = false;
+let roundWon = false;
+let roundEndReason = "";
+let lastIdolName = null;
+
+// Timer
+let timerInterval = null;
+let timeLeft = 0;
+
+// Challenge state
+let challengeQueue = [];
+let challengeIndex = 0;
+let challengeResults = [];
+let challengeTotal = 5;
+
+// DOM refs
+const $ = (id) => document.getElementById(id);
+const hintGrid = $("hintGrid");
+const idolList = $("idolList");
+const searchInput = $("searchInput");
+const searchClearBtn = $("searchClearBtn");
+const filterTabs = $("filterTabs");
+const submitBtn = $("submitBtn");
+const giveUpBtn = $("giveUpBtn");
+const revealRandomBtn = $("revealRandomBtn");
+const revealAllBtn = $("revealAllBtn");
+const feedbackBox = $("feedbackBox");
+const wrongHistory = $("wrongHistory");
+const resultBox = $("resultBox");
+const expectedRankBadge = $("expectedRankBadge");
+const candidateCount = $("candidateCount");
+const statRevealed = $("statRevealed");
+const timerLabel = $("timerLabel");
+const timerCard = $("timerCard");
+const statStreak = $("statStreak");
+const statWins = $("statWins");
+const statBest = $("statBest");
+const guideNoteText = $("guideNoteText");
+const hintLimitPill = $("hintLimitPill");
+
+// Mobile bar refs
+const mobileSelectedName = $("mobileSelectedName");
+const mobileBarLabel = $("mobileBarLabel");
+const mobileSubmitBtn = $("mobileSubmitBtn");
+const mobileGiveUpBtn = $("mobileGiveUpBtn");
+
+// Rules UI refs
+const rulesBtn = $("rulesBtn");
+const ruleCountBadge = $("ruleCountBadge");
+const activeRulesBar = $("activeRulesBar");
+const activeRulesChips = $("activeRulesChips");
+const rulesModal = $("rulesModal");
+
+// Challenge UI refs
+const challengeBar = $("challengeBar");
+const challengeTitle = $("challengeTitle");
+const challengeSteps = $("challengeSteps");
+const challengeScoreEl = $("challengeScore");
+const modeFreeBtn = $("modeFreeBtn");
+const modeChallengeBtn = $("modeChallengeBtn");
+
+// Modals
+const helpModal = $("helpModal");
+const summaryModal = $("summaryModal");
+
+function getRankInfo(count, won) {
+  if (!won) return { rank: "E", cls: "rank-e", score: 0 };
+  if (count <= 2) return { rank: "SS", cls: "rank-ss", score: 100 };
+  if (count <= 4) return { rank: "S",  cls: "rank-s",  score: 85 };
+  if (count <= 6) return { rank: "A",  cls: "rank-a",  score: 70 };
+  if (count <= 8) return { rank: "B",  cls: "rank-b",  score: 55 };
+  if (count <= 10) return { rank: "C", cls: "rank-c",  score: 40 };
+  return { rank: "D", cls: "rank-d", score: 20 };
+}
+
+function buildFilterTabs() {
+  filterTabs.innerHTML = "";
+  const tabs = [{ id: "ALL", label: "全員" }, ...UNITS.map(u => ({ id: u.id, label: u.short }))];
+  for (const t of tabs) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-tab" + (activeFilter === t.id ? " active" : "");
+    btn.dataset.filter = t.id;
+    btn.textContent = t.label;
+    btn.addEventListener("click", () => {
+      activeFilter = t.id;
+      filterTabs.querySelectorAll(".filter-tab").forEach(b => b.classList.toggle("active", b.dataset.filter === t.id));
+      renderIdolList();
+    });
+    filterTabs.appendChild(btn);
+  }
+}
+
+function syncFilterTabsUI() {
+  filterTabs.querySelectorAll(".filter-tab").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === activeFilter);
+  });
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  timerCard.classList.remove("timer-warn", "timer-danger");
+  if (rules.timeLimit <= 0) {
+    timerLabel.textContent = "開示ヒント";
+    updateHeaderStats();
+    return;
+  }
+  timeLeft = rules.timeLimit;
+  timerLabel.textContent = "残り時間";
+  renderTimerValue();
+  timerInterval = setInterval(() => {
+    timeLeft -= 1;
+    renderTimerValue();
+    if (timeLeft <= 0) {
+      stopTimer();
+      handleTimeUp();
+    }
+  }, 1000);
+}
+
+function renderTimerValue() {
+  if (rules.timeLimit <= 0) return;
+  statRevealed.textContent = `${Math.max(0, timeLeft)} 秒`;
+  statRevealed.className = "stat-value " + (timeLeft <= 5 ? "danger" : timeLeft <= 10 ? "warn" : "accent");
+  timerCard.classList.toggle("timer-danger", timeLeft <= 5 && !roundEnded);
+  timerCard.classList.toggle("timer-warn", timeLeft > 5 && timeLeft <= 10 && !roundEnded);
+}
+
+function handleTimeUp() {
+  if (roundEnded) return;
+  endRound(false, "timeout");
+}
+
+function pickRandomIdol() {
+  const pool = getPool(rules);
+  const candidates = pool.length > 1 ? pool.filter(i => i.name !== lastIdolName) : pool;
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+function startChallenge() {
+  const pool = [...getPool(rules)];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  challengeTotal = Math.min(5, pool.length);
+  challengeQueue = pool.slice(0, challengeTotal);
+  challengeIndex = 0;
+  challengeResults = [];
+  challengeTitle.textContent = `${challengeTotal}問チャレンジ`;
+  modeChallengeBtn.textContent = `${challengeTotal}問チャレンジ`;
+  challengeBar.classList.add("show");
+  startRound(challengeQueue[0]);
+}
+
+function startRound(forcedIdol = null) {
+  stopTimer();
+  currentIdol = forcedIdol || pickRandomIdol();
+  lastIdolName = currentIdol.name;
+  revealedKeys = new Set();
+  wrongGuesses = new Set();
+  selectedIdolName = null;
+  roundEnded = false;
+  roundWon = false;
+  roundEndReason = "";
+
+  // Initial reveal
+  const allowed = getAllowedFields(rules);
+  if (rules.randomOnly || rules.numericOnly) {
+    const first = allowed[Math.floor(Math.random() * allowed.length)];
+    revealedKeys.add(first.key);
+  } else {
+    revealedKeys.add("unit");
+  }
+
+  searchInput.value = "";
+  searchClearBtn.classList.remove("show");
+  activeFilter = rules.unitPool !== "ALL" ? rules.unitPool : "ALL";
+  syncFilterTabsUI();
+
+  hideFeedback();
+  resultBox.classList.remove("show");
+  renderActiveRulesUI();
+  renderAll();
+  startTimer();
+}
+
+function renderActiveRulesUI() {
+  const labels = getActiveRuleLabels(rules);
+  if (labels.length > 0) {
+    rulesBtn.classList.add("has-rules");
+    ruleCountBadge.style.display = "inline-flex";
+    ruleCountBadge.textContent = labels.length;
+    activeRulesBar.classList.add("show");
+    activeRulesChips.innerHTML = labels.map(l => `<span class="rule-chip">${l}</span>`).join("");
+  } else {
+    rulesBtn.classList.remove("has-rules");
+    ruleCountBadge.style.display = "none";
+    activeRulesBar.classList.remove("show");
+    activeRulesChips.innerHTML = "";
+  }
+
+  const poolCount = getPool(rules).length;
+  modeChallengeBtn.textContent = `${Math.min(5, poolCount)}問チャレンジ`;
+}
+
+function updateHeaderStats() {
+  const maxLimit = getEffectiveHintLimit(rules);
+  if (rules.timeLimit <= 0) {
+    timerLabel.textContent = "開示ヒント";
+    statRevealed.className = "stat-value accent";
+    statRevealed.textContent = `${revealedKeys.size} / ${maxLimit}`;
+  } else {
+    renderTimerValue();
+  }
+  statStreak.textContent = stats.streak;
+  statWins.textContent = stats.wins;
+  statBest.textContent = stats.best;
+
+  const expected = getRankInfo(revealedKeys.size, true);
+  expectedRankBadge.className = `badge-pill ${expected.cls}`;
+  expectedRankBadge.textContent = roundEnded
+    ? `確定ランク ${getRankInfo(revealedKeys.size, roundWon).rank}`
+    : `今当てると ${expected.rank}`;
+}
+
+function renderChallengeBar() {
+  if (mode !== "challenge") {
+    challengeBar.classList.remove("show");
+    return;
+  }
+  challengeBar.classList.add("show");
+  challengeSteps.innerHTML = "";
+  let total = 0;
+  for (let i = 0; i < challengeTotal; i++) {
+    const dot = document.createElement("span");
+    dot.className = "step-dot";
+    const res = challengeResults[i];
+    if (res) {
+      total += res.score;
+      dot.classList.add(res.won ? "win" : "lose");
+      dot.textContent = res.won ? res.rank : "×";
+    } else if (i === challengeIndex) {
+      dot.classList.add("current");
+      dot.textContent = i + 1;
+    } else {
+      dot.textContent = i + 1;
+    }
+    challengeSteps.appendChild(dot);
+  }
+  challengeScoreEl.textContent = total;
+}
+
+function getHintDisplayValue(field) {
+  if (field.key === "unit") {
+    return `<span class="unit-pill ${currentIdol.unitId}"><span class="dot ${currentIdol.unitId}"></span>${currentIdol.unit}</span>`;
+  }
+  return currentIdol[field.key];
+}
+
+function canRevealMore() {
+  if (roundEnded) return false;
+  const maxLimit = getEffectiveHintLimit(rules);
+  if (revealedKeys.size >= maxLimit) return false;
+  const remaining = getAllowedFields(rules).filter(f => !revealedKeys.has(f.key));
+  return remaining.length > 0;
+}
+
+function renderHintBoard() {
+  hintGrid.innerHTML = "";
+  const moreAllowed = canRevealMore();
+  const maxLimit = getEffectiveHintLimit(rules);
+
+  if (rules.randomOnly) {
+    guideNoteText.textContent = "【ランダム開示中】カードの直接選択は不可。「ランダムに1つ開く」のみ使用できます。";
+  } else {
+    guideNoteText.textContent = "気になる項目をタップして開示できます。少ないヒントで当てるほど高評価！";
+  }
+
+  if (rules.maxHints > 0) {
+    const left = Math.max(0, maxLimit - revealedKeys.size);
+    hintLimitPill.style.display = "inline-block";
+    hintLimitPill.textContent = left > 0 ? `あと ${left} 個開示可能` : "開示上限に到達";
+    hintLimitPill.classList.toggle("exhausted", left === 0);
+  } else {
+    hintLimitPill.style.display = "none";
+  }
+
+  for (const field of HINT_FIELDS) {
+    const locked = isFieldLocked(field, rules);
+    const isRevealed = revealedKeys.has(field.key);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const classes = ["hint-card"];
+    if (field.wide) classes.push("wide");
+    if (locked && !roundEnded) classes.push("locked");
+    else if (isRevealed) classes.push("revealed");
+    if (rules.randomOnly && !isRevealed && !locked) classes.push("no-manual");
+    btn.className = classes.join(" ");
+
+    if (locked && !roundEnded) {
+      btn.disabled = true;
+      btn.innerHTML = `
+        <div class="hint-top">
+          <span class="hint-label">${field.label}</span>
+          <span class="hint-status">封印中</span>
+        </div>
+        <div class="hint-masked"><span>縛りルールによりロック</span></div>
+      `;
+    } else if (isRevealed) {
+      btn.innerHTML = `
+        <div class="hint-top">
+          <span class="hint-label">${field.label}</span>
+          <span class="hint-status">開示済</span>
+        </div>
+        <div class="hint-value">${getHintDisplayValue(field)}</div>
+      `;
+    } else {
+      const blockedByLimit = !moreAllowed;
+      btn.disabled = roundEnded || rules.randomOnly || blockedByLimit;
+      btn.innerHTML = `
+        <div class="hint-top">
+          <span class="hint-label">${field.label}</span>
+          <span class="hint-status">${rules.randomOnly ? "ランダム専用" : blockedByLimit ? "上限到達" : "タップで開示"}</span>
+        </div>
+        <div class="hint-masked"><span>？？？</span></div>
+      `;
+      if (!btn.disabled) {
+        btn.addEventListener("click", () => {
+          revealedKeys.add(field.key);
+          renderHintBoard();
+          updateHeaderStats();
+        });
+      }
+    }
+    hintGrid.appendChild(btn);
+  }
+
+  revealRandomBtn.disabled = !moreAllowed;
+  revealAllBtn.disabled = roundEnded || rules.randomOnly || rules.maxHints > 0 || !moreAllowed;
+  revealAllBtn.style.display = (rules.randomOnly || rules.maxHints > 0) ? "none" : "inline-flex";
+}
+
+function normalizeText(str) {
+  return str
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+function getFilteredIdols() {
+  const q = normalizeText(searchInput.value.trim());
+  const basePool = getPool(rules);
+  return basePool.filter(idol => {
+    if (activeFilter !== "ALL" && idol.unitId !== activeFilter) return false;
+    if (!q) return true;
+    const hay = normalizeText(idol.name + idol.kana + idol.unit + idol.unitShort);
+    return hay.includes(q);
+  });
+}
+
+function renderIdolList() {
+  const list = getFilteredIdols();
+  candidateCount.textContent = `${list.length}名表示`;
+  idolList.innerHTML = "";
+
+  if (list.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-list";
+    empty.textContent = "一致するアイドルが見つかりません";
+    idolList.appendChild(empty);
+    updateSubmitControls();
+    return;
+  }
+
+  for (const idol of list) {
+    const isWrong = wrongGuesses.has(idol.name);
+    const isSelected = selectedIdolName === idol.name;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "idol-option" + (isSelected ? " selected" : "") + (isWrong ? " tried-wrong" : "");
+    btn.disabled = roundEnded || isWrong;
+    btn.innerHTML = `
+      <span class="dot ${idol.unitId}"></span>
+      <span class="idol-option-meta">
+        <span class="idol-option-name" style="display:block;">${idol.name}</span>
+        <span class="idol-option-kana" style="display:block;">${idol.unitShort}・${idol.kana}</span>
+      </span>
+    `;
+    btn.addEventListener("click", () => {
+      if (roundEnded || isWrong) return;
+      selectedIdolName = (selectedIdolName === idol.name) ? null : idol.name;
+      renderIdolList();
+    });
+    idolList.appendChild(btn);
+  }
+
+  updateSubmitControls();
+}
+
+function updateSubmitControls() {
+  const canSubmit = !roundEnded && !!selectedIdolName;
+  submitBtn.disabled = !canSubmit;
+  giveUpBtn.disabled = roundEnded;
+
+  if (roundEnded) {
+    mobileBarLabel.textContent = "この問題は終了";
+    mobileSelectedName.textContent = `正解：${currentIdol.name}`;
+    mobileSubmitBtn.disabled = false;
+    mobileSubmitBtn.textContent = (mode === "challenge" && challengeIndex >= challengeTotal - 1) ? "結果を見る" : "次の問題へ";
+    mobileGiveUpBtn.style.display = "none";
+  } else {
+    mobileBarLabel.textContent = "選択中のアイドル";
+    mobileSelectedName.textContent = selectedIdolName || "未選択（一覧からタップ）";
+    mobileSubmitBtn.disabled = !canSubmit;
+    mobileSubmitBtn.textContent = "解答する";
+    mobileGiveUpBtn.style.display = "inline-flex";
+    mobileGiveUpBtn.disabled = false;
+  }
+}
+
+function renderWrongHistory() {
+  if (wrongGuesses.size === 0) {
+    wrongHistory.innerHTML = "";
+    return;
+  }
+  wrongHistory.innerHTML = `<span style="font-size:11px;color:var(--text-muted);font-weight:700;">不正解：</span>` +
+    Array.from(wrongGuesses).map(name => `<span class="wrong-chip">${name}</span>`).join("");
+}
+
+function showFeedback(text, type) {
+  feedbackBox.textContent = text;
+  feedbackBox.className = `feedback-box show ${type}`;
+}
+
+function hideFeedback() {
+  feedbackBox.className = "feedback-box";
+  feedbackBox.textContent = "";
+}
+
+function renderAll() {
+  renderHintBoard();
+  renderIdolList();
+  renderWrongHistory();
+  updateHeaderStats();
+  renderChallengeBar();
+}
+
+function endRound(won, reason = "") {
+  stopTimer();
+  roundEnded = true;
+  roundWon = won;
+  roundEndReason = reason;
+  const usedCount = revealedKeys.size;
+  const info = getRankInfo(usedCount, won);
+
+  if (won) {
+    stats.wins += 1;
+    stats.streak += 1;
+    if (stats.streak > stats.best) stats.best = stats.streak;
+    showFeedback(`正解！ ${usedCount}個のヒントで「${currentIdol.name}」を見抜きました（ランク ${info.rank}）`, "success");
+  } else {
+    stats.streak = 0;
+    if (reason === "timeout") {
+      showFeedback(`タイムアップ！ 正解は「${currentIdol.name}」でした。`, "error");
+    } else if (reason === "oneshot") {
+      showFeedback(`一発勝負失敗！ 正解は「${currentIdol.name}」でした。`, "error");
+    } else {
+      showFeedback(`ギブアップ！ 正解は「${currentIdol.name}」でした。`, "info");
+    }
+  }
+  saveStats(stats);
+
+  if (mode === "challenge") {
+    challengeResults[challengeIndex] = {
+      idol: currentIdol,
+      won,
+      usedCount,
+      rank: info.rank,
+      score: info.score,
+    };
+  }
+
+  for (const f of HINT_FIELDS) revealedKeys.add(f.key);
+
+  $("resultKana").textContent = currentIdol.kana;
+  $("resultName").textContent = currentIdol.name;
+  const unitPill = $("resultUnitPill");
+  unitPill.className = `unit-pill ${currentIdol.unitId}`;
+  unitPill.innerHTML = `<span class="dot ${currentIdol.unitId}"></span>${currentIdol.unit}`;
+
+  const rankPill = $("resultRankPill");
+  rankPill.className = `badge-pill ${info.cls}`;
+  rankPill.textContent = won ? `ランク ${info.rank}（${usedCount}ヒント）` : `ランク E（${reason === "timeout" ? "時間切れ" : reason === "oneshot" ? "一発失敗" : "ギブアップ"}）`;
+
+  const grid = $("resultProfileGrid");
+  grid.innerHTML = `
+    <div class="result-profile-item"><span class="result-profile-key">年齢 / 誕生日</span><span class="result-profile-val">${currentIdol.age} / ${currentIdol.birthday}（${currentIdol.zodiac}）</span></div>
+    <div class="result-profile-item"><span class="result-profile-key">血液型 / 利き手</span><span class="result-profile-val">${currentIdol.blood} / ${currentIdol.hand}</span></div>
+    <div class="result-profile-item"><span class="result-profile-key">身長 / 体重</span><span class="result-profile-val">${currentIdol.height} / ${currentIdol.weight}</span></div>
+    <div class="result-profile-item"><span class="result-profile-key">スリーサイズ</span><span class="result-profile-val">${currentIdol.bwh}</span></div>
+    <div class="result-profile-item"><span class="result-profile-key">出身地</span><span class="result-profile-val">${currentIdol.origin}</span></div>
+    <div class="result-profile-item"><span class="result-profile-key">CV</span><span class="result-profile-val">${currentIdol.cv}</span></div>
+  `;
+
+  $("nextRoundBtn").textContent = (mode === "challenge" && challengeIndex >= challengeTotal - 1)
+    ? "チャレンジ結果を見る"
+    : "次の問題へ";
+
+  resultBox.classList.add("show");
+  renderAll();
+  if (window.innerWidth <= 860) {
+    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+function submitGuess() {
+  if (roundEnded || !selectedIdolName) return;
+  if (selectedIdolName === currentIdol.name) {
+    endRound(true, "win");
+  } else {
+    wrongGuesses.add(selectedIdolName);
+    const missName = selectedIdolName;
+    selectedIdolName = null;
+    if (rules.oneShot) {
+      endRound(false, "oneshot");
+      return;
+    }
+    showFeedback(`「${missName}」ではありません。もう一度推理してみよう！`, "error");
+    renderIdolList();
+    renderWrongHistory();
+  }
+}
+
+function goNext() {
+  if (mode === "challenge") {
+    if (challengeIndex >= challengeTotal - 1) {
+      openSummaryModal();
+    } else {
+      challengeIndex += 1;
+      startRound(challengeQueue[challengeIndex]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  } else {
+    startRound();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function buildSingleShareText() {
+  const rank = $("resultRankPill").textContent;
+  const activeLabels = getActiveRuleLabels(rules);
+  const ruleLine = activeLabels.length ? `\n縛り：${activeLabels.join(" / ")}` : "";
+  return `シャニマス アイドルあてゲーム\n${roundWon ? "正解！" : "惜しくも不正解…"}【${rank}】${ruleLine}\n連勝記録：${stats.streak}（ベスト：${stats.best}）\n#シャニマス #シャイニーカラーズ`;
+}
+
+function buildChallengeShareText() {
+  const total = challengeResults.reduce((sum, r) => sum + r.score, 0);
+  const wins = challengeResults.filter(r => r.won).length;
+  const ranks = challengeResults.map(r => r.won ? r.rank : "×").join(" / ");
+  const activeLabels = getActiveRuleLabels(rules);
+  const ruleLine = activeLabels.length ? `\n縛り：${activeLabels.join(" / ")}` : "";
+  return `シャニマス アイドルあてゲーム ${challengeTotal}問チャレンジ\nスコア：${total} / ${challengeTotal * 100} pt（${wins}/${challengeTotal}問正解）\n結果：[ ${ranks} ]${ruleLine}\n#シャニマス #シャイニーカラーズ`;
+}
+
+async function copyText(text, btn) {
+  const orig = btn.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = "コピーしました！";
+  } catch {
+    btn.textContent = "コピー失敗";
+  }
+  setTimeout(() => { btn.textContent = orig; }, 1600);
+}
+
+function openSummaryModal() {
+  const total = challengeResults.reduce((sum, r) => sum + r.score, 0);
+  const wins = challengeResults.filter(r => r.won).length;
+  $("summaryTitle").textContent = `${challengeTotal}問チャレンジ 結果発表`;
+  $("summaryScoreSub").textContent = `合計スコア（最大 ${challengeTotal * 100} pt）`;
+  $("summaryTotalScore").textContent = total;
+  $("summaryDetail").textContent = `${wins} / ${challengeTotal} 問正解`;
+  const activeLabels = getActiveRuleLabels(rules);
+  $("summaryRulesText").textContent = activeLabels.length ? `適用縛り：${activeLabels.join(" / ")}` : "";
+
+  const list = $("summaryList");
+  list.innerHTML = "";
+  challengeResults.forEach((r, idx) => {
+    const info = getRankInfo(r.usedCount, r.won);
+    const row = document.createElement("div");
+    row.className = "summary-row";
+    row.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span style="font-size:11px;color:var(--text-muted);font-weight:800;">Q${idx + 1}</span>
+        <span class="dot ${r.idol.unitId}"></span>
+        <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.idol.name}</strong>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <span class="badge-pill ${info.cls}">${r.won ? `ランク ${r.rank} (${r.usedCount}個)` : "失敗"}</span>
+        <span style="font-weight:800;font-size:12.5px;min-width:42px;text-align:right;">${r.score}pt</span>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+  summaryModal.classList.add("show");
+}
+
+/* Rules Modal UI Logic */
+function syncRulesModalUI() {
+  const setToggle = (id, val, disabled = false) => {
+    const el = $(id);
+    el.classList.toggle("active", !!val);
+    el.classList.toggle("disabled", !!disabled);
+    el.setAttribute("aria-checked", String(!!val));
+  };
+  setToggle("toggleOneShot", draftRules.oneShot);
+  setToggle("toggleNumericOnly", draftRules.numericOnly);
+  setToggle("toggleNoCV", draftRules.numericOnly ? true : draftRules.noCV, draftRules.numericOnly);
+  setToggle("toggleRandomOnly", draftRules.randomOnly);
+
+  const syncSeg = (containerId, currentVal) => {
+    $(containerId).querySelectorAll(".seg-btn").forEach(btn => {
+      btn.classList.toggle("active", String(btn.dataset.val) === String(currentVal));
+    });
+  };
+  syncSeg("segMaxHints", draftRules.maxHints);
+  syncSeg("segTimeLimit", draftRules.timeLimit);
+  syncSeg("segUnitPool", draftRules.unitPool);
+  syncSeg("segEraPool", draftRules.eraPool);
+
+  const count = getPool(draftRules).length;
+  $("poolPreviewCount").textContent = `${count}名`;
+}
+
+function openRulesModal() {
+  draftRules = { ...rules };
+  syncRulesModalUI();
+  rulesModal.classList.add("show");
+}
+
+function bindToggle(id, prop) {
+  const el = $(id);
+  const act = () => {
+    if (el.classList.contains("disabled")) return;
+    draftRules[prop] = !draftRules[prop];
+    syncRulesModalUI();
+  };
+  el.addEventListener("click", act);
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      act();
+    }
+  });
+}
+
+bindToggle("toggleOneShot", "oneShot");
+bindToggle("toggleNumericOnly", "numericOnly");
+bindToggle("toggleNoCV", "noCV");
+bindToggle("toggleRandomOnly", "randomOnly");
+
+function bindSeg(containerId, prop, isNumber = false) {
+  $(containerId).querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      draftRules[prop] = isNumber ? Number(btn.dataset.val) : btn.dataset.val;
+      if (prop === "unitPool" && draftRules.unitPool !== "ALL") {
+        const unitEra = UNIT_MAP[draftRules.unitPool]?.era;
+        if (draftRules.eraPool !== "ALL" && draftRules.eraPool !== unitEra) {
+          draftRules.eraPool = "ALL";
+        }
+      }
+      if (prop === "eraPool" && draftRules.eraPool !== "ALL" && draftRules.unitPool !== "ALL") {
+        const unitEra = UNIT_MAP[draftRules.unitPool]?.era;
+        if (unitEra !== draftRules.eraPool) {
+          draftRules.unitPool = "ALL";
+        }
+      }
+      syncRulesModalUI();
+    });
+  });
+}
+
+bindSeg("segMaxHints", "maxHints", true);
+bindSeg("segTimeLimit", "timeLimit", true);
+bindSeg("segUnitPool", "unitPool", false);
+bindSeg("segEraPool", "eraPool", false);
+
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.preset;
+    draftRules = { ...PRESETS[key] };
+    syncRulesModalUI();
+  });
+});
+
+$("resetRulesBtn").addEventListener("click", () => {
+  draftRules = { ...DEFAULT_RULES };
+  syncRulesModalUI();
+});
+
+$("applyRulesBtn").addEventListener("click", () => {
+  rules = { ...draftRules };
+  saveRules(rules);
+  rulesModal.classList.remove("show");
+  if (mode === "challenge") startChallenge();
+  else startRound();
+});
+
+rulesBtn.addEventListener("click", openRulesModal);
+$("editRulesInlineBtn").addEventListener("click", openRulesModal);
+$("closeRulesX").addEventListener("click", () => rulesModal.classList.remove("show"));
+rulesModal.addEventListener("click", (e) => {
+  if (e.target === rulesModal) rulesModal.classList.remove("show");
+});
+
+/* Core Event Listeners */
+revealRandomBtn.addEventListener("click", () => {
+  if (!canRevealMore()) return;
+  const remaining = getAllowedFields(rules).filter(f => !revealedKeys.has(f.key));
+  if (remaining.length === 0) return;
+  const pick = remaining[Math.floor(Math.random() * remaining.length)];
+  revealedKeys.add(pick.key);
+  renderHintBoard();
+  updateHeaderStats();
+});
+
+revealAllBtn.addEventListener("click", () => {
+  if (roundEnded || rules.randomOnly || rules.maxHints > 0) return;
+  for (const f of getAllowedFields(rules)) revealedKeys.add(f.key);
+  renderHintBoard();
+  updateHeaderStats();
+});
+
+searchInput.addEventListener("input", () => {
+  searchClearBtn.classList.toggle("show", searchInput.value.length > 0);
+  renderIdolList();
+});
+
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !roundEnded) {
+    const filtered = getFilteredIdols().filter(i => !wrongGuesses.has(i.name));
+    if (filtered.length === 1) {
+      selectedIdolName = filtered[0].name;
+      submitGuess();
+    }
+  }
+});
+
+searchClearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  searchClearBtn.classList.remove("show");
+  renderIdolList();
+  searchInput.focus();
+});
+
+submitBtn.addEventListener("click", submitGuess);
+giveUpBtn.addEventListener("click", () => { if (!roundEnded) endRound(false, "giveup"); });
+
+mobileSubmitBtn.addEventListener("click", () => {
+  if (roundEnded) goNext();
+  else submitGuess();
+});
+mobileGiveUpBtn.addEventListener("click", () => { if (!roundEnded) endRound(false, "giveup"); });
+
+$("nextRoundBtn").addEventListener("click", goNext);
+
+$("shareBtn").addEventListener("click", (e) => copyText(buildSingleShareText(), e.currentTarget));
+$("tweetBtn").addEventListener("click", () => {
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(buildSingleShareText())}`, "_blank", "noopener");
+});
+
+$("shareChallengeBtn").addEventListener("click", (e) => copyText(buildChallengeShareText(), e.currentTarget));
+$("tweetChallengeBtn").addEventListener("click", () => {
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(buildChallengeShareText())}`, "_blank", "noopener");
+});
+$("retryChallengeBtn").addEventListener("click", () => {
+  summaryModal.classList.remove("show");
+  startChallenge();
+});
+
+modeFreeBtn.addEventListener("click", () => {
+  if (mode === "free") return;
+  mode = "free";
+  modeFreeBtn.classList.add("active");
+  modeChallengeBtn.classList.remove("active");
+  challengeBar.classList.remove("show");
+  startRound();
+});
+
+modeChallengeBtn.addEventListener("click", () => {
+  mode = "challenge";
+  modeChallengeBtn.classList.add("active");
+  modeFreeBtn.classList.remove("active");
+  startChallenge();
+});
+
+$("helpBtn").addEventListener("click", () => helpModal.classList.add("show"));
+$("closeHelpBtn").addEventListener("click", () => helpModal.classList.remove("show"));
+$("closeHelpX").addEventListener("click", () => helpModal.classList.remove("show"));
+helpModal.addEventListener("click", (e) => { if (e.target === helpModal) helpModal.classList.remove("show"); });
+
+$("closeSummaryX").addEventListener("click", () => summaryModal.classList.remove("show"));
+summaryModal.addEventListener("click", (e) => { if (e.target === summaryModal) summaryModal.classList.remove("show"); });
+
+$("resetStatsBtn").addEventListener("click", () => {
+  if (confirm("通算正解数・連勝記録をリセットしますか？")) {
+    stats = { wins: 0, streak: 0, best: 0 };
+    saveStats(stats);
+    updateHeaderStats();
+  }
+});
+
+// Init
+buildFilterTabs();
+startRound();
+</script>
+</body>
+</html>
